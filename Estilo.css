@@ -1,0 +1,419 @@
+/* ---------------------- RESETEO ------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------------------- HEADER ------------------------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 50px;
+  background: #dbe2ec;
+  border-bottom: 2px solid #0c47b5;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 70px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-btn {
+  text-decoration: none;
+  color: #0b2f64;
+  font-weight: 500;
+  padding: 8px 14px;
+  transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+  color: #083d81;
+}
+
+.btn-outline,
+.btn-black,
+.btn-primary,
+.btn-primary-light {
+  border-radius: 20px;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.btn-outline {
+  border: 1.5px solid #1e4fa8;
+  color: #1e4fa8;
+}
+
+.btn-outline:hover {
+  background: #1e4fa8;
+  color: #fff;
+}
+
+.btn-black {
+  background: #000;
+  color: #fff;
+}
+
+.btn-black:hover {
+  opacity: 0.8;
+}
+
+.btn-primary {
+  background: #0d6efd;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.btn-primary:hover {
+  background: #083d81;
+  transform: translateY(-3px);
+}
+
+.btn-primary-light {
+  background: #6ea0ff;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+}
+
+.btn-primary-light:hover {
+  background: #083d81;
+}
+
+/* ---------------- HERO ------------------------- */
+.background-futuristic {
+  background-image: url("Imagenes/videoframe_1821.png");
+  background-size: cover;
+  background-position: center;
+  padding: 120px 40px 220px;
+  position: relative;
+}
+
+.background-futuristic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 0;
+}
+
+.hero-section {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  color: white;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s forwards;
+  animation-delay: 0.3s;
+}
+
+.hero h1 span {
+  color: #0d6efd;
+}
+
+.hero p {
+  font-size: 18px;
+  margin: 20px 0;
+  line-height: 1.5;
+}
+
+/* ---------------- TARJETAS ------------------------- */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin: 50px 0;
+}
+
+.card {
+  width: 260px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  text-align: center;
+  transition: transform 0.4s, box-shadow 0.4s;
+  perspective: 1000px;
+}
+
+.card:hover {
+  transform: rotateY(5deg) rotateX(5deg) translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.35);
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.card p {
+  font-size: 14px;
+  color: #e5e9f1;
+}
+
+/* ---------------- FORMULARIO ------------------------- */
+.register-card {
+  background: rgba(255, 255, 255, 0.579);
+  padding: 39px;
+  border-radius: 19px;
+  box-shadow: 0px 5px 15px rgba(203, 196, 196, 0.79);
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.container-register h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 28px;
+  color: #000000;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.register-form label {
+  margin: 8px 0 4px;
+  font-size: 14px;
+  letter-spacing: 0.7px;
+  color: #0e0d0d;
+  /* Puedes poner el color que quieras */
+}
+
+.register-form input,
+.register-form select {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.register-form button {
+  margin-top: 10px;
+  background: #007bff;
+  color: rgb(11, 4, 4);
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.register-form button:hover {
+  background: #0056b3;
+}
+
+/* ---------------- INFO EXTRA ------------------------- */
+.info-extra {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  color: white;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s forwards;
+  animation-delay: 0.3s;
+}
+
+.info-extra h2 {
+  margin-bottom: 20px;
+  color: #0961e5;
+}
+
+.info-extra p {
+ font-size: 18px;
+  margin: 20px 0;
+  line-height: 1.5;
+}
+
+
+/* ---------------- FOOTER ------------------------- */
+footer {
+  background: #083d81;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+}
+
+/* LOGIN.CSS */
+
+/* Contenedor principal */
+.container-login {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* logo arriba */
+  padding: 60px 20px 120px;
+}
+
+/* Card de login */
+.login-card {
+  background: rgba(255,255,255,0.95);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Logo */
+.login-logo img {
+  width: 120px;
+  margin-bottom: 30px;
+  transition: transform 0.3s ease;
+}
+
+.login-logo img:hover {
+  transform: scale(1.05);
+}
+
+/* Formulario */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Role selector con ícono */
+.role-select-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.role-select-container select {
+  flex: 1;
+  padding-left: 40px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  height: 42px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.role-select-container i {
+  position: absolute;
+  left: 12px;
+  font-size: 18px;
+  color: #000;
+  transition: color 0.3s, transform 0.3s;
+}
+
+/* Inputs */
+.login-form input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: border 0.3s ease;
+}
+
+.login-form input:focus {
+  border-color: #0d6efd;
+  outline: none;
+}
+.login-logo img {
+  width: 130px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Botón */
+.btn-primary {
+  padding: 12px;
+  border-radius: 25px;
+  background: #0d6efd;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-primary:hover {
+  background: #083d81;
+}
+
+/* Mensajes */
+.success-message, .error-message {
+  display: none;
+  margin-top: 15px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.success-message.show, .error-message.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.success-message {
+  background: #28a745;
+  color: #fff;
+}
+
+.error-message {
+  background: #dc3545;
+  color: #fff;
+}
+
+/*------------------RESPONSIVE----------------------*/
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-card {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  .login-logo img {
+    width: 100px;
+  }
+}
+
+/* ---------------- ANIMACIONES ------------------------- */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

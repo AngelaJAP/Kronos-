@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Estilo.css">
+    <link rel="stylesheet" href="/scripts/scripts.js">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <title>login de Usuario</title>
+</head>
+
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="Imagenes/Logo.png" class="logo" alt="Kronos Logo">
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-btn">Inicio</a>
+            <a href="servicios.html" class="nav-btn">Servicios</a>
+            <a href="nosotros.html" class="nav-btn">Nosotros</a>
+            <a href="contacto.html" class="nav-btn">Contacto</a>
+            <a href="registrar.html" class="btn-outline">Registrarse</a>
+            <a href="Login.html" class="btn-black">Iniciar Sesión</a>
+        </nav>
+    </header>
+
+    <!-- LOGIN.HTML -->
+    <main class="background-futuristic">
+        <div class="container-login">
+            <div class="login-card">
+
+                <!-- LOGO DINÁMICO -->
+                <div class="login-logo">
+                    <img id="dynamicLogo" src="Imagenes/Rol.png" alt="Logo Rol">
+                </div>
+
+                <form id="loginForm" class="login-form">
+
+                    <div class="role-select-container">
+                        <i id="roleIcon" class="fas fa-user-check"></i>
+                        <select id="role" required>
+                            <option value="" disabled selected>Selecciona tu rol</option>
+
+                            <option value="admin" data-icon="fas fa-user-shield" data-color="#0d6efd"
+                                data-logo="Imagenes/Administrador.png">
+                                Administrador
+                            </option>
+
+                            <option value="inven" data-icon="fas fa-warehouse" data-color="#28a745"
+                                data-logo="Imagenes/Inventario.png">
+                                Inventario
+                            </option>
+
+                            <option value="tecnic" data-icon="fas fa-tools" data-color="#ffc107"
+                                data-logo="Imagenes/tecnico.png">
+                                Técnico
+                            </option>
+
+                            <option value="ventas" data-icon="fas fa-headset" data-color="#fd7e14"
+                                data-logo="Imagenes/">
+                                Atención al Cliente
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email">
+
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password">
+
+                    <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                </form>
+
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle"></i> Inicio de sesión exitoso
+                </div>
+
+                <div id="errorMessage" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i> Completa todos los campos
+                </div>
+
+            </div>
+        </div>
+
+
+
+    </main>
+    </div>
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <p>© 2025 Kronos — Todos los derechos reservados </p>
+    </footer>
+</body>
+
+</html>
