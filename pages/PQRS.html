@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PQRS | KRONOS</title>
+
+    <link rel="stylesheet" href="../Assets/css/Estilo.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!--========== HEADER ==========-->
+
+    <header class="header">
+
+        <div class="logo-container">
+            <img src="../Assets/Imagenes/logo.png" alt="KRONOS" class="logo">
+        </div>
+
+        <nav class="nav">
+            <a href="../Index.html" class="nav-btn">Inicio</a>
+            <a href="../pages/Servicio.html" class="nav-btn">Servicios</a>
+            <a href="../pages/Nosotros.html" class="nav-btn">Nosotros</a>
+            <a href="../pages/Contacto.html" class="nav-btn">Contacto</a>
+            <a href="../pages/Registrar.html" class="btn-outline">Registrarse</a>
+            <a href="../pages/Login.html" class="btn-black">Iniciar Sesión</a>
+        </nav>
+
+    </header>
+
+    <!--========== BANNER ==========-->
+
+    <section class="banner-pqrs">
+        <div class="banner-contenido">
+            <h1>Centro PQRS</h1>
+            <p>
+                En KRONOS trabajamos para ofrecer un servicio de calidad.
+                A través de este espacio puedes registrar tus Peticiones,
+                Quejas, Reclamos o Sugerencias de manera rápida y segura.
+            </p>
+        </div>
+    </section>
+
+    <!--========== INTRODUCCIÓN ==========-->
+
+    <section class="pqrs-intro">
+        <h2>¿Qué es una PQRS?</h2>
+        <p>
+            Este módulo permite a nuestros usuarios comunicarse con el equipo
+            de KRONOS para expresar solicitudes, reportar inconvenientes,
+            presentar reclamos o realizar sugerencias que contribuyan al
+            mejoramiento continuo del sistema.
+        </p>
+    </section>
+
+    <!--========== CONTENIDO ==========-->
+
+    <section class="pqrs">
+        <!--========== FORMULARIO ==========-->
+        <div class="pqrs-form">
+            <h2>Registrar Solicitud</h2>
+            <form>
+                <input type="text" placeholder="Nombre Completo" required>
+                <input type="email" placeholder="Correo Electrónico" required>
+                <input type="text" placeholder="Número de Documento" required>
+                <select required>
+                    <option value="">Seleccione el tipo de solicitud</option>
+                    <option>Petición</option>
+                    <option>Queja</option>
+                    <option>Reclamo</option>
+                    <option>Sugerencia</option>
+                </select>
+                <input type="text" placeholder="Asunto" required>
+                <textarea rows="6" placeholder="Describe detalladamente tu solicitud..." required></textarea>
+                <button class="btn-primary">
+                    Enviar Solicitud
+                </button>
+            </form>
+        </div>
+
+        <!--========== INFORMACIÓN ==========-->
+
+        <div class="pqrs-info">
+            <h2>Información</h2>
+            <div class="info-card">
+                <i class="fa-solid fa-envelope"></i>
+                <h3>Correo</h3>
+                <p>pqrs@kronos.com</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-phone"></i>
+                <h3>Teléfono</h3>
+                <p>+57 300 123 4567</p>
+            </div>
+
+            <div class="info-card">
+                <i class="fa-solid fa-clock"></i>
+                <h3>Horario</h3>
+                <p>
+                    Lunes a Viernes<br>
+                    8:00 a.m. - 5:00 p.m.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h3>Tiempo de Respuesta</h3>
+                <p>
+                    Hasta 15 días hábiles,
+                    según el tipo de solicitud.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!--========== PREGUNTAS FRECUENTES ==========-->
+
+    <section class="faq">
+        <h2>Preguntas Frecuentes</h2>
+        <div class="faq-item">
+            <h3>¿Qué es una Petición?</h3>
+            <p>
+                Es una solicitud realizada por el usuario para obtener información
+                o solicitar un servicio.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h3>¿Qué es una Queja?</h3>
+            <p>
+                Es la manifestación de inconformidad respecto a la atención o
+                prestación del servicio.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h3>¿Qué es un Reclamo?</h3>
+            <p>
+                Es la solicitud para corregir una situación que afecte la calidad
+                del servicio recibido.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h3>¿Qué es una Sugerencia?</h3>
+            <p>
+                Es una propuesta para mejorar los procesos y funcionalidades del
+                sistema KRONOS.
+            </p>
+        </div>
+    </section>
+
+    <!--========== AVISO ==========-->
+
+    <section class="pqrs-aviso">
+        <p>
+            <strong>Aviso:</strong>
+
+            La información suministrada será tratada de forma confidencial y
+            utilizada únicamente para gestionar la solicitud presentada,
+            conforme a la política de tratamiento de datos personales.
+        </p>
+    </section>
+
+    <!--========== FOOTER ==========-->
+
+    <footer>
+        <p>
+            © 2026 KRONOS - Sistema de Gestión de Servicios Técnicos e Inventario.
+        </p>
+
+        <p>
+            Todos los derechos reservados.
+        </p>
+    </footer>
+</body>
+</html>

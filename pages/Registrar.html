@@ -4,67 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="Estilo.css">
-    <link rel="stylesheet" href="/scripts/scripts.js">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
-    <title>Registrar Usuario</title>
+    <title>Registro | KRONOS</title>
+<link rel="stylesheet" href="../Assets/css/Estilo.css">    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 </head>
-
 <body>
-    <!-- ========== HEADER ========== -->
+
+    <!-- ================= HEADER ================= -->
+
     <header class="header">
+
         <div class="logo-container">
-            <img src="Imagenes/Logo.png" class="logo" alt="Kronos Logo">
+            <img src="../Assets/Imagenes/logo.png" alt="Logo KRONOS" class="logo">
         </div>
+
         <nav class="nav">
-            <a href="index.html" class="nav-btn">Inicio</a>
-            <a href="servicios.html" class="nav-btn">Servicios</a>
-            <a href="nosotros.html" class="nav-btn">Nosotros</a>
-            <a href="contacto.html" class="nav-btn">Contacto</a>
-            <a href="registrar.html" class="btn-outline">Registrarse</a>
-            <a href="Login.html" class="btn-black">Iniciar Sesión</a>
+            <a href="../Index.html" class="nav-btn">Inicio</a>
+            <a href="../pages/Servicios.html" class="nav-btn">Servicios</a>
+            <a href="../pages/Nosotros.html" class="nav-btn">Nosotros</a>
+            <a href="../pages/PQRS.html" class="nav-btn">PQRS</a>
+            <a href="../pages/Contacto.html" class="nav-btn">Contacto</a>
+
+            <a href="pages/Login.html" class="btn-black">Iniciar Sesión</a>
         </nav>
     </header>
 
-    <!-- ========== FORMULARIO ========== -->
+    <!-- ================= FORMULARIO ================= -->
+
     <main class="background-futuristic">
         <section class="container-register">
             <div class="register-card">
-                <h2>Registrar Usuario</h2>
 
-                <form id="registerForm" class="register-form">
-                    <label for="username">Nombre de usuario:</label>
-                    <input type="text" id="username" name="username" required>
+                <h2>Crear una cuenta</h2>
+                <form class="register-form">
 
-                    <label for="fullname">Nombre completo:</label>
-                    <input type="text" id="fullname" name="fullname" required>
+                    <label>Nombre Completo</label>
+                    <input type="text" placeholder="Ingrese su nombre" required>
 
-                    <label for="roles">Rol:</label>
-                    <select id="roles" name="roles" required>
-                        <option value=""></option>
-                        <option value="admin">Administrador</option>
-                        <option value="inven">Inventario</option>
-                        <option value="tecnic">Técnico</option>
-                        <option value="ventas">Atención al cliente</option>
+                    <label>Documento</label>
+                    <input type="text" placeholder="Número de documento" required>
+
+                    <label>Correo Electrónico</label>
+                    <input type="email" placeholder="correo@ejemplo.com" required>
+
+                    <label>Teléfono</label>
+                    <input type="tel" placeholder="3001234567" required>
+
+                    <label>Dirección</label>
+                    <input type="text" placeholder="Dirección de residencia">
+
+                    <label>Rol</label>
+
+                    <select required>
+                        <option value="">Seleccione un rol</option>
+                        <option>Administrador</option>
+                        <option>Técnico</option>
+                        <option>Atención al Cliente</option>
                     </select>
 
-                    <label for="email">Correo electrónico:</label>
-                    <input type="email" id="email" name="email" required>
+                    <label>Contraseña</label>
+                    <input type="password" placeholder="********" required>
 
-                    <label for="password">Contraseña:</label>
-                    <input type="password" id="password" name="password" required>
+                    <label>Confirmar Contraseña</label>
+                    <input type="password" placeholder="********" required>
 
-                    <button type="submit">Registrar</button>
-
-                    <!-- Contenedor del mensaje -->
-                    <div id="successMessage" class="success-message">¡Registro exitoso!</div>
+                    <button type="submit" class="btn-primary">
+                        Registrarse
+                    </button>
                 </form>
+            </div>
         </section>
     </main>
 
-    <!-- ========== FOOTER ========== -->
-    <footer class="footer">
-        <p>© 2025 Kronos — Todos los derechos reservados </p>
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+        <p>
+            © 2026 KRONOS - Sistema de Gestión de Servicios Técnicos e Inventario.
+        </p>
+
+        <p>
+            Todos los derechos reservados.
+        </p>
     </footer>
 </body>
 

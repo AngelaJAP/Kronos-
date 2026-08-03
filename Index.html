@@ -4,75 +4,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="Estilo.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
-    <title>Kronos</title>
+    <title>KRONOS - Sistema de Gestión de Servicios Técnicos</title>
+
+    <link rel="stylesheet" href="Assets/css/Estilo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
-    <!-- ========== HEADER ========== -->
+
+    <!-- ================= HEADER ================= -->
+
     <header class="header">
         <div class="logo-container">
-            <img src="Imagenes/logo.png" alt="Logo Kronos" class="logo">
+            <img src="../Assets/Imagenes/logo.png" alt="Logo KRONOS" class="logo">
         </div>
+
         <nav class="nav">
-            <a href="index.html" class="nav-btn">Inicio</a>
-            <a href="servicios.html" class="nav-btn">Servicios</a>
-            <a href="nosotros.html" class="nav-btn">Nosotros</a>
-            <a href="contacto.html" class="nav-btn">Contacto</a>
-            <a href="registrar.html" class="btn-outline">Registrarse</a>
-            <a href="login.html" class="btn-black">Iniciar Sesión</a>
+            <a href="Index.html" class="nav-btn">Inicio</a>
+            <a href="pages/Servicio.html" class="nav-btn">Servicios</a>
+            <a href="pages/Nosotros.html" class="nav-btn">Nosotros</a>
+            <a href="pages/PQRS.html" class="nav-btn">PQRS</a>
+            <a href="pages/Contacto.html" class="nav-btn">Contacto</a>
+
+            <a href="pages/Registrar.html" class="btn-outline">
+                Registrarse
+            </a>
+
+            <a href="pages/Login.html" class="btn-black">
+                Iniciar Sesión
+            </a>
         </nav>
+
     </header>
 
-    <!-- ========== HERO ========== -->
+    <!-- ================= HERO ================= -->
+
     <main class="background-futuristic">
         <section class="hero-section">
             <div class="hero">
-                <h1>Bienvenido a <span>Kronos</span></h1>
+                <h1>
+                    Bienvenido a <span>KRONOS</span>
+                </h1>
+
                 <p>
-                    La plataforma que impulsa tu productividad y optimiza tus procesos.
-                    Un espacio diseñado para evolucionar contigo.
+                    Sistema web para la gestión de servicios técnicos, inventario,
+                    diagnósticos y seguimiento de equipos,
+                    diseñado para optimizar los procesos de las empresas de soporte técnico.
                 </p>
-                <a href="registrar.html" class="btn-primary">Comenzar</a>
+
+                <a href="pages/Registrar.html" class="btn-primary">
+                    Comenzar
+                </a>
+
             </div>
+
         </section>
 
-        <!-- ========== TARJETAS ========== -->
+        <!-- ================= SERVICIOS ================= -->
+
         <section class="card-section">
+
             <div class="card-container">
+
                 <div class="card">
-                    <h3>Gestión</h3>
-                    <p>Organiza tus tareas de forma eficiente y visual.</p>
+
+                    <h3>Gestión de Equipos</h3>
+                    <p>
+                        Registra y administra los equipos ingresados para mantenimiento
+                        técnico.
+                    </p>
+
                 </div>
 
                 <div class="card">
-                    <h3>Control</h3>
-                    <p>Monitorea el progreso de tus proyectos en tiempo real.</p>
+
+                    <h3>Diagnósticos</h3>
+
+                    <p>
+                        Permite registrar fallas, reparaciones y el estado de cada equipo.
+                    </p>
+
                 </div>
 
                 <div class="card">
-                    <h3>Usuarios</h3>
-                    <p>Administra perfiles y permisos fácilmente.</p>
+
+                    <h3>Inventario</h3>
+
+                    <p>
+                        Controla el stock de repuestos y materiales utilizados en los
+                        procesos técnicos.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Seguimiento</h3>
+
+                    <p>
+                        Consulta el estado de reparación de los equipos en tiempo real.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Reportes</h3>
+
+                    <p>
+                        Genera reportes administrativos, técnicos y de inventario.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= INFORMACIÓN ================= -->
+
+        <section class="info-extra">
+
+            <h2>¿Por qué elegir KRONOS?</h2>
+
+            <p>
+
+                KRONOS centraliza la gestión de clientes, equipos, diagnósticos,
+                inventario y reportes en una sola plataforma,
+                permitiendo optimizar los procesos,
+                mejorar el seguimiento de los servicios técnicos y ofrecer una atención
+                más eficiente.
+
+            </p>
+
+        </section>
+
+        <!-- ================= ROLES ================= -->
+
+        <section class="roles">
+
+            <h2>¿Quiénes utilizan KRONOS?</h2>
+
+            <div class="card-container">
+
+                <div class="card">
+
+                    <h3>Administrador</h3>
+
+                    <p>
+
+                        Gestiona usuarios, inventario, reportes y la configuración general
+                        del sistema.
+
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Técnico</h3>
+                    <p>
+                        Registra diagnósticos, realiza reparaciones y administra los
+                        repuestos utilizados.
+                    </p>
+
+                </div>
+
+                <div class="card">
+                    <h3>Atención al Cliente</h3>
+                    <p>
+                        Registra órdenes de servicio, consulta estados y mantiene
+                        informados a los clientes.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- ========== INFORMACIÓN EXTRA ========== -->
-        <section class="info-extra">
-            <h2>¿Por qué elegir Kronos?</h2>
-            <p>
-                Kronos te ofrece herramientas intuitivas, seguridad en la gestión de datos y la posibilidad de optimizar
-                cada
-                aspecto de tus proyectos, todo en una sola plataforma.
-            </p>
+        <!-- ================= BENEFICIOS ================= -->
+
+        <section class="benefits">
+
+            <h2>Beneficios de utilizar KRONOS</h2>
+
+            <ul>
+
+                <li>✔ Optimización de los procesos de servicio técnico.</li>
+
+                <li>✔ Control eficiente del inventario y repuestos.</li>
+
+                <li>✔ Seguimiento del estado de los equipos en tiempo real.</li>
+
+                <li>✔ Generación de reportes administrativos y técnicos.</li>
+
+                <li>✔ Mejor comunicación entre técnicos, administradores y clientes.</li>
+
+                <li>✔ Acceso seguro mediante roles de usuario.</li>
+
+            </ul>
+
         </section>
+
     </main>
-    
-    <!-- ========== FOOTER ========== -->
-    <footer class="footer">
-        <p>© 2025 Kronos — Todos los derechos reservados </p>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+
+            © 2026 KRONOS - Sistema de Gestión de Servicios Técnicos e Inventario.
+
+        </p>
+
+        <p>
+
+            Todos los derechos reservados.
+
+        </p>
+
     </footer>
+
 </body>
 
 </html>

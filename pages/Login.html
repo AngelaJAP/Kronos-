@@ -4,25 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="Estilo.css">
-    <link rel="stylesheet" href="/scripts/scripts.js">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
-    <title>login de Usuario</title>
+    <title>Iniciar Sesión | KRONOS</title>
+
+    <link rel="stylesheet" href="../Assets/css/Estilo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
-    <!-- ========== HEADER ========== -->
+
+    <!-- ================= HEADER ================= -->
+
     <header class="header">
         <div class="logo-container">
-            <img src="Imagenes/Logo.png" class="logo" alt="Kronos Logo">
+            <img src="../Assets/Imagenes/logo.png" alt="Logo KRONOS" class="logo">
         </div>
+
         <nav class="nav">
-            <a href="index.html" class="nav-btn">Inicio</a>
-            <a href="servicios.html" class="nav-btn">Servicios</a>
-            <a href="nosotros.html" class="nav-btn">Nosotros</a>
-            <a href="contacto.html" class="nav-btn">Contacto</a>
-            <a href="registrar.html" class="btn-outline">Registrarse</a>
-            <a href="Login.html" class="btn-black">Iniciar Sesión</a>
+            <a href="../Index.html" class="nav-btn">Inicio</a>
+            <a href="../pages/Servicio.html" class="nav-btn">Servicios</a>
+            <a href="../pages/Nosotros.html" class="nav-btn">Nosotros</a>
+            <a href="../pages/Contacto.html" class="nav-btn">Contacto</a>
+            <a href="../pages/PQRS.html" class="nav-btn">PQRS</a>
+            <a href="../pages/Registrar.html" class="btn-outline">Registrarse</a>
         </nav>
     </header>
 
@@ -33,11 +37,10 @@
 
                 <!-- LOGO DINÁMICO -->
                 <div class="login-logo">
-                    <img id="dynamicLogo" src="Imagenes/Rol.png" alt="Logo Rol">
+                    <img id="dynamicLogo" src="../Assets/Imagenes/Rol.png" alt="Logo Rol">
                 </div>
 
                 <form id="loginForm" class="login-form">
-
                     <div class="role-select-container">
                         <i id="roleIcon" class="fas fa-user-check"></i>
                         <select id="role" required>
@@ -62,7 +65,6 @@
                                 data-logo="Imagenes/">
                                 Atención al Cliente
                             </option>
-
                         </select>
                     </div>
 
@@ -85,8 +87,6 @@
 
             </div>
         </div>
-
-
 
     </main>
     </div>
