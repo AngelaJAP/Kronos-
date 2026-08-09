@@ -1,91 +1,256 @@
-// ================= REGISTRO =================
-const registerForm = document.getElementById('registerForm');
-const registerSuccess = document.getElementById('successMessage');
+// KRONOS - scripts.js
+//----------------------- LOGIN -----------------------
 
-if (registerForm) {
-    registerForm.addEventListener('submit', (e) => {
-        e.preventDefault();
+const loginForm = document.getElementById("loginForm");
+const loginSuccess = document.getElementById("loginSuccess");
+const loginError = document.getElementById("loginError");
 
-        const username = document.getElementById('username')?.value.trim();
-        const fullname = document.getElementById('fullname')?.value.trim();
-        const role = document.getElementById('roles')?.value;
-        const email = document.getElementById('email')?.value.trim();
-        const password = document.getElementById('password')?.value.trim();
+const roleSelect = document.getElementById("role");
+const roleIcon = document.getElementById("roleIcon");
+const dynamicLogo = document.getElementById("dynamicLogo");
 
-        if (username && fullname && role && email && password) {
-            registerSuccess.classList.add('show');
 
-            setTimeout(() => {
-                registerSuccess.classList.remove('show');
-            }, 3000);
+// ----------------- CAMBIAR ICONO Y LOGO SEGÚN EL ROL------------
 
-            registerForm.reset();
-        } else {
-            alert('Por favor, completa todos los campos.');
-        }
-    });
-}
-
-// ================= LOGIN =================
-const loginForm = document.getElementById('loginForm');
-const loginSuccess = document.getElementById('loginSuccess');
-const loginError = document.getElementById('loginError');
-const roleSelect = document.getElementById('role');
-const roleIcon = document.getElementById('roleIcon');
-const dynamicLogo = document.getElementById('dynamicLogo');
-
-// Cambiar icono y logo según rol
 if (roleSelect) {
-    roleSelect.addEventListener('change', () => {
-        const selected = roleSelect.options[roleSelect.selectedIndex];
+    roleSelect.addEventListener("change", function () {
+        const option =
+            roleSelect.options[roleSelect.selectedIndex];
 
-        const iconClass = selected.dataset.icon || "fas fa-user-check";
-        const iconColor = selected.dataset.color || "#000";
-        const logoPath = selected.dataset.logo || "Imagenes/default.png";
+        // CAMBIAR ICONO
 
-        // Icono dinámico
         if (roleIcon) {
-            roleIcon.className = iconClass;
-            roleIcon.style.color = iconColor;
+            roleIcon.className =
+                option.dataset.icon || "fas fa-user";
+
+            roleIcon.style.color =
+                "#64748b";
         }
 
-        // Logo dinámico con animación
-        if (dynamicLogo) {
+
+        // -----------------------------
+        // CAMBIAR LOGO
+        // -----------------------------
+
+        if (dynamicLogo && option.dataset.logo) {
+
             dynamicLogo.style.opacity = "0";
+
             setTimeout(() => {
-                dynamicLogo.src = logoPath;
+
+                dynamicLogo.src =
+                    option.dataset.logo;
+
                 dynamicLogo.style.opacity = "1";
+
             }, 200);
         }
+
     });
+
 }
 
+
+// =========================================================
+// LOGIN
+// =========================================================
+
 if (loginForm) {
-    loginForm.addEventListener('submit', (e) => {
+
+    loginForm.addEventListener("submit", function (e) {
+
         e.preventDefault();
 
-        const email = document.getElementById('email')?.value.trim();
-        const password = document.getElementById('password')?.value.trim();
-        const role = roleSelect?.value;
 
-        if (email && password && role) {
+        // Ocultar mensajes anteriores
 
-            // Mostrar éxito
-            loginSuccess.classList.add('show');
-            loginForm.reset();
-
-            if (loginError) loginError.style.display = 'none';
-
-            setTimeout(() => {
-                loginSuccess.classList.remove('show');
-            }, 3000);
-
-        } else {
-
-            if (loginError) {
-                loginError.style.display = 'block';
-                setTimeout(() => (loginError.style.display = 'none'), 3000);
-            }
+        if (loginSuccess) {
+            loginSuccess.classList.remove("show");
         }
+
+        if (loginError) {
+            loginError.classList.remove("show");
+        }
+
+
+        // Obtener datos
+
+        const email =
+            document.getElementById("loginEmail")
+                .value.trim();
+
+        const password =
+            document.getElementById("loginPassword")
+                .value;
+
+        const role =
+            document.getElementById("role")
+                .value;
+
+
+        // =================================================
+        // VALIDAR CAMPOS
+        // =================================================
+
+        if (
+            email === "" ||
+            password === "" ||
+            role === ""
+        ) {
+
+            loginError.innerHTML =
+                '<i class="fas fa-exclamation-circle"></i> ' +
+                'Complete todos los campos.';
+
+            loginError.classList.add("show");
+
+            return;
+        }
+
+
+        // =================================================
+        // VALIDAR CORREO
+        // =================================================
+
+        const emailRegex =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email)) {
+
+            loginError.innerHTML =
+                '<i class="fas fa-exclamation-circle"></i> ' +
+                'Ingrese un correo electrónico válido.';
+
+            loginError.classList.add("show");
+
+            return;
+        }
+
+
+        // =================================================
+        // BUSCAR USUARIOS
+        // =================================================
+
+        let usuarios =
+            JSON.parse(
+                localStorage.getItem("usuarios")
+            ) || [];
+
+
+        // =================================================
+        // BUSCAR USUARIO
+        // =================================================
+
+        const usuario =
+            usuarios.find(function (u) {
+
+                return (
+                    u.email === email &&
+                    u.password === password &&
+                    u.role === role
+                );
+
+            });
+
+
+        // =================================================
+        // USUARIO CORRECTO
+        // =================================================
+
+        if (usuario) {
+
+            // Guardar usuario activo
+
+            localStorage.setItem(
+                "usuarioActivo",
+                JSON.stringify(usuario)
+            );
+
+
+            // Mostrar mensaje
+
+            loginSuccess.innerHTML =
+                '<i class="fas fa-check-circle"></i> ' +
+                'Inicio de sesión exitoso.';
+
+            loginSuccess.classList.add("show");
+            
+
+
+            // =================================================
+            // REDIRECCIÓN SEGÚN ROL
+            // =================================================
+
+            setTimeout(function () {
+
+                switch (usuario.role) {
+
+                    case "Administrador":
+
+                        window.location.href =
+                            "Dashboard/Administrador.html";
+
+                        break;
+
+
+                    case "Tecnico":
+
+                        window.location.href =
+                            "Dashboard/Tecnico.html";
+
+                        break;
+
+
+                    case "AtencionCliente":
+
+                        window.location.href =
+                            "Dashboard/AtencionCliente.html";
+
+                        break;
+
+
+                    case "Inventario":
+
+                        window.location.href =
+                            "Dashboard/Inventario.html";
+
+                        break;
+
+
+                    case "Cliente":
+
+                        window.location.href =
+                            "Dashboard/Cliente.html";
+
+                        break;
+
+
+                    default:
+
+                        window.location.href =
+                            "../Index.html";
+
+                }
+
+            }, 1500);
+
+        }
+
+
+        // =================================================
+        // USUARIO INCORRECTO
+        // =================================================
+
+        else {
+
+            loginError.innerHTML =
+                '<i class="fas fa-exclamation-circle"></i> ' +
+                'Correo, contraseña o rol incorrectos.';
+
+            loginError.classList.add("show");
+
+        }
+
     });
+
 }
