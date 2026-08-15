@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Administrador | KRONOS</title>
-    <link rel="stylesheet" href="../../Assets/css/Administrador.css">
-    <link rel="stylesheet" href="../../Assets/css/panel-menu.css">
+    <link rel="stylesheet" href="../../Assets/css/Dashboard/Administrador.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/notificacion.css">
+    <link rel="stylesheet" href="../../Assets/css//componentes/panel-menu.css">
     <link rel="icon" href="../../Assets/Imagenes/logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
@@ -26,18 +27,19 @@
         </div>
 
         <nav>
-            <a href="#administrador" class="active"><i class="fas fa-house"></i><span>Inicio</span></a>
-            <a href="#perfiladministracion"><i class="fas fa-user"></i><span>Mi Perfil</span></a>
-            <a href="#usuarios"><i class="fas fa-users"></i><span>Usuarios</span></a>
-            <a href="#equipos"><i class="fas fa-laptop"></i><span>Equipos</span></a>
-            <a href="#inventario"><i class="fas fa-boxes-stacked"></i><span>Inventario</span></a>
-            <a href="#ordenservicio"><i class="fas fa-file-lines"></i><span>Órdenes de Servicio</span></a>
-            <a href="#reportes"><i class="fas fa-chart-column"></i><span>Reportes</span></a>
-            <a href="#configuracion"><i class="fas fa-gear"></i><span>Configuración</span></a>
+            <a href="../../pages/Dashboard/Administrador.html" class="active"><i
+                    class="fas fa-house"></i><span>Inicio</span></a>
+            <a href="../../pages/Panel/administrativo/Perfil.html"><i class="fas fa-user"></i><span>Mi Perfil</span></a>
+            <a href="../../pages/Panel/administrativo/usuarios.html"><i class="fas fa-users"></i><span>Usuarios</span></a>
+            <a href="../../pages/Panel/administrativo/equipo.html"><i class="fas fa-laptop"></i><span>Equipos</span></a>
+            <a href="../../pages/Panel/administrativo/inventario.html"><i class="fas fa-boxes-stacked"></i><span>Inventario</span></a>
+            <a href="../../pages/Panel/administrativo/ordenes-servicio.html"><i class="fas fa-file-lines"></i><span>Órdenes de Servicio</span></a>
+            <a href="../../pages/Panel/administrativo/reportes.html"><i class="fas fa-chart-column"></i><span>Reportes</span></a>
+            <a href="../../pages/Panel/administrativo/configuracion.html"><i class="fas fa-gear"></i><span>Configuración</span></a>
         </nav>
 
-        <a href="../../pages/Login.html" class="logout"><i class="fas fa-right-from-bracket"></i><span>Cerrar
-                Sesión</span></a>
+        <a href="../../pages/Login.html" class="logout"><i
+                class="fas fa-right-from-bracket"></i><span>CerrarSesión</span></a>
     </aside>
 
     <main class="content">
@@ -241,13 +243,20 @@
                 <p>Funciones utilizadas con mayor frecuencia.</p>
             </div>
             <div class="quick-grid">
-                <a href="#" class="quick-card"><i class="fas fa-user-plus"></i><span>Registrar Usuario</span></a>
-                <a href="#" class="quick-card"><i class="fas fa-laptop-medical"></i><span>Registrar Equipo</span></a>
-                <a href="#" class="quick-card"><i class="fas fa-box-open"></i><span>Inventario</span></a>
-                <a href="#" class="quick-card"><i class="fas fa-file-lines"></i><span>Órdenes</span></a>
-                <a href="#" class="quick-card"><i class="fas fa-chart-column"></i><span>Reportes</span></a>
-                <a href="#" class="quick-card"><i class="fas fa-users-cog"></i><span>Usuarios</span></a>
-                <a href="#" class="quick-card"><i class="fas fa-gears"></i><span>Configuración</span></a>
+                <a href="#" class="quick-card"><i class="fas fa-user-plus"></i>
+                    <span>Registrar Usuario</span></a>
+                <a href="#" class="quick-card"><i class="fas fa-laptop-medical"></i>
+                    <span>Registrar Equipo</span></a>
+                <a href="#" class="quick-card"><i class="fas fa-box-open"></i>
+                    <span>Inventario</span></a>
+                <a href="#" class="quick-card"><i class="fas fa-file-lines"></i>
+                    <span>Órdenes</span></a>
+                <a href="#" class="quick-card"><i class="fas fa-chart-column"></i>
+                    <span>Reportes</span></a>
+                <a href="#" class="quick-card"><i class="fas fa-users-cog"></i>
+                    <span>Usuarios</span></a>
+                <a href="#" class="quick-card"><i class="fas fa-gears"></i>
+                    <span>Configuración</span></a>
             </div>
         </section>
 
@@ -444,7 +453,6 @@
                     </li>
                 </ul>
             </div>
-
             <div class="notifications-card">
                 <div class="section-title">
                     <h2><i class="fas fa-bell"></i>Notificaciones</h2>
@@ -512,8 +520,10 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="../../Assets/js/Administrador.js"></script>
-    <script src="../../Assets/js/avatar-rol.js"></script>
+    <script src="../../Assets/js/Dashboard/administrador.js"></script>
+    <script src="../../Assets/js/componente/notificacion.js"></script>
+    <script src="../../Assets/js/componente/avatar-rol.js"></script>
+    <script></script>
 </body>
 
 </html>

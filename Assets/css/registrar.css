@@ -1,0 +1,33 @@
+/* REGISTRO */
+
+  .container-register {
+    min-height: auto;
+    padding: 40px 18px;
+  }
+
+  .register-card {
+    padding: 30px 25px;
+  }
+
+  .register-card h2 {
+    font-size: 26px;
+  }
+
+  .register-form {
+    grid-template-columns: 1fr;
+  }
+
+  .register-form .btn-primary {
+    grid-column: auto;
+  }
+
+  /* LOGIN */
+
+  .container-login {
+    min-height: auto;
+    padding: 40px 15px;
+  }
+
+  .login-card {
+    padding: 30px 25px;
+  }

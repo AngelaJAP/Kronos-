@@ -1,256 +1,173 @@
 // KRONOS - scripts.js
-//----------------------- LOGIN -----------------------
+//----------------------- REGISTRO -----------------------
+
+const registerForm = document.getElementById("registerForm");
+const registerSuccess = document.getElementById("successMessage");
+
+if (registerForm) {
+    registerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const username = document.getElementById("username").value.trim();
+        const fullname = document.getElementById("fullname").value.trim();
+        const sex = document.getElementById("sex").value;
+        const documentUser = document.getElementById("document").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const address = document.getElementById("address").value.trim();
+        const role = document.getElementById("roles").value;
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (
+            username === "" ||
+            fullname === "" ||
+            sex === "" ||
+            role === "" ||
+            email === "" ||
+            password === "" ||
+            confirmPassword === ""
+        ) {
+            alert("Complete todos los campos.");
+            return;
+        }
+
+        if (!emailRegex.test(email)) {
+            alert("Ingrese un correo válido.");
+            return;
+        }
+
+        if (password.length < 8) {
+            alert("La contraseña debe tener mínimo 8 caracteres.");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            alert("Las contraseñas no coinciden.");
+            return;
+        }
+
+        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        const existe = usuarios.find(u => u.email === email);
+        if (existe) {
+            alert("Este correo ya está registrado.");
+            return;
+        }
+
+        usuarios.push({
+            username,
+            fullname,
+            sex,
+            document: documentUser,
+            phone: phone,
+            address: address,
+            role,
+            email,
+            password
+        });
+
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+        registerSuccess.classList.add("show");
+        setTimeout(() => {
+            registerSuccess.classList.remove("show");
+            registerForm.reset();
+            window.location.href = "Login.html";
+        }, 2000);
+    });
+}
+
+//---------------------- LOGIN -----------------------
 
 const loginForm = document.getElementById("loginForm");
 const loginSuccess = document.getElementById("loginSuccess");
 const loginError = document.getElementById("loginError");
-
 const roleSelect = document.getElementById("role");
 const roleIcon = document.getElementById("roleIcon");
 const dynamicLogo = document.getElementById("dynamicLogo");
 
-
-// ----------------- CAMBIAR ICONO Y LOGO SEGÚN EL ROL------------
+//------------------- CAMBIAR LOGO -------------------
 
 if (roleSelect) {
     roleSelect.addEventListener("change", function () {
-        const option =
-            roleSelect.options[roleSelect.selectedIndex];
-
-        // CAMBIAR ICONO
-
+        const option = roleSelect.options[roleSelect.selectedIndex];
         if (roleIcon) {
-            roleIcon.className =
-                option.dataset.icon || "fas fa-user";
-
-            roleIcon.style.color =
-                "#64748b";
+            roleIcon.className = option.dataset.icon;
+            roleIcon.style.color = option.dataset.color;
         }
 
-
-        // -----------------------------
-        // CAMBIAR LOGO
-        // -----------------------------
-
-        if (dynamicLogo && option.dataset.logo) {
-
+        if (dynamicLogo) {
             dynamicLogo.style.opacity = "0";
-
             setTimeout(() => {
-
-                dynamicLogo.src =
-                    option.dataset.logo;
-
+                dynamicLogo.src = option.dataset.logo;
                 dynamicLogo.style.opacity = "1";
-
             }, 200);
         }
-
     });
-
 }
 
-
-// =========================================================
-// LOGIN
-// =========================================================
+//----------------- LOGIN ----------------------
 
 if (loginForm) {
-
     loginForm.addEventListener("submit", function (e) {
-
         e.preventDefault();
-
-
-        // Ocultar mensajes anteriores
-
-        if (loginSuccess) {
-            loginSuccess.classList.remove("show");
-        }
-
-        if (loginError) {
-            loginError.classList.remove("show");
-        }
-
-
-        // Obtener datos
-
-        const email =
-            document.getElementById("loginEmail")
-                .value.trim();
-
-        const password =
-            document.getElementById("loginPassword")
-                .value;
-
-        const role =
-            document.getElementById("role")
-                .value;
-
-
-        // =================================================
-        // VALIDAR CAMPOS
-        // =================================================
-
+        loginSuccess.classList.remove("show");
+        loginError.classList.remove("show");
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const role = document.getElementById("role").value;
         if (
             email === "" ||
             password === "" ||
             role === ""
         ) {
-
-            loginError.innerHTML =
-                '<i class="fas fa-exclamation-circle"></i> ' +
-                'Complete todos los campos.';
-
+            loginError.innerHTML = "Complete todos los campos.";
             loginError.classList.add("show");
-
             return;
         }
 
-
-        // =================================================
-        // VALIDAR CORREO
-        // =================================================
-
-        const emailRegex =
-            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailRegex.test(email)) {
-
-            loginError.innerHTML =
-                '<i class="fas fa-exclamation-circle"></i> ' +
-                'Ingrese un correo electrónico válido.';
-
-            loginError.classList.add("show");
-
-            return;
-        }
-
-
-        // =================================================
-        // BUSCAR USUARIOS
-        // =================================================
-
-        let usuarios =
-            JSON.parse(
-                localStorage.getItem("usuarios")
-            ) || [];
-
-
-        // =================================================
-        // BUSCAR USUARIO
-        // =================================================
-
-        const usuario =
-            usuarios.find(function (u) {
-
-                return (
-                    u.email === email &&
-                    u.password === password &&
-                    u.role === role
-                );
-
-            });
-
-
-        // =================================================
-        // USUARIO CORRECTO
-        // =================================================
-
+        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        const usuario = usuarios.find(u =>
+            u.email === email &&
+            u.password === password &&
+            u.role === role
+        );
         if (usuario) {
-
-            // Guardar usuario activo
-
-            localStorage.setItem(
-                "usuarioActivo",
-                JSON.stringify(usuario)
-            );
-
-
-            // Mostrar mensaje
-
-            loginSuccess.innerHTML =
-                '<i class="fas fa-check-circle"></i> ' +
-                'Inicio de sesión exitoso.';
-
             loginSuccess.classList.add("show");
-            
+            localStorage.setItem("usuarioActivo", JSON.stringify(usuario));
 
-
-            // =================================================
-            // REDIRECCIÓN SEGÚN ROL
-            // =================================================
-
-            setTimeout(function () {
-
+            setTimeout(() => {
                 switch (usuario.role) {
 
                     case "Administrador":
-
-                        window.location.href =
-                            "Dashboard/Administrador.html";
-
+                        window.location.href = "Dashboard/Administrador.html";
                         break;
-
 
                     case "Tecnico":
-
-                        window.location.href =
-                            "Dashboard/Tecnico.html";
-
+                        window.location.href = "Dashboard/Tecnico.html";
                         break;
-
-
-                    case "AtencionCliente":
-
-                        window.location.href =
-                            "Dashboard/AtencionCliente.html";
-
-                        break;
-
 
                     case "Inventario":
-
-                        window.location.href =
-                            "Dashboard/Inventario.html";
-
+                        window.location.href = "Dashboard/Inventario.html";
                         break;
 
+                    case "AtencionCliente":
+                        window.location.href = "Dashboard/AtencionCliente.html";
+                        break;
 
                     case "Cliente":
-
-                        window.location.href =
-                            "Dashboard/Cliente.html";
-
+                        window.location.href = "Dashboard/Cliente.html";
                         break;
 
-
                     default:
-
-                        window.location.href =
-                            "../Index.html";
-
+                        window.location.href = "../Index.html";
                 }
-
             }, 1500);
-
         }
-
-
-        // =================================================
-        // USUARIO INCORRECTO
-        // =================================================
 
         else {
-
-            loginError.innerHTML =
-                '<i class="fas fa-exclamation-circle"></i> ' +
-                'Correo, contraseña o rol incorrectos.';
-
+            loginError.innerHTML = "Correo, contraseña o rol incorrectos.";
             loginError.classList.add("show");
-
         }
-
     });
-
 }

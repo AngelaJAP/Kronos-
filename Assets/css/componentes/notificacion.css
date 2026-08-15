@@ -1,0 +1,420 @@
+/* ------CONTENEDOR DE LA CAMPANITA------*/
+
+.notification-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/*--------  BOTÓN DE LA CAMPANA -----------*/
+
+.notification-btn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #1f2937;
+    background: #ffffff;
+    color: #52657f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    outline: none;
+}
+
+/* Hover */
+
+.notification-btn:hover {
+    background: #f3f6fa;
+    transform: translateY(-1px);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+/* Icono */
+
+.notification-btn i {
+    color: #52657f;
+}
+
+/*-----CONTADOR ROJO----------*/
+
+.notification-count {
+    position: absolute;
+    top: -6px;
+    right: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 50px;
+    background: #ef4444;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    box-sizing: border-box;
+    animation: notificationPulse 2s infinite;
+}
+
+/* Animación del contador */
+
+@keyframes notificationPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+/*---------- PANEL FLOTANTE----------------*/
+
+.notification-panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: -15px;
+    width: 390px;
+    max-height: 590px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e3e8ef;
+    box-shadow:
+        0 18px 45px rgba(31, 41, 55, 0.18);
+    overflow: hidden;
+    z-index: 9999;
+    display: none;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Cuando JavaScript agrega active */
+
+.notification-panel.active {
+    display: block;
+    animation: notificationPanelOpen 0.20s ease-out;
+}
+
+/* Animación */
+
+@keyframes notificationPanelOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*--------------- PEQUEÑA FLECHA DEL PANEL----------------*/
+
+.notification-panel::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    right: 28px;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border-left: 1px solid #e3e8ef;
+    border-top: 1px solid #e3e8ef;
+    transform: rotate(45deg);
+}
+
+/*------------- CABECERA DEL PANEL-----------*/
+
+.notification-panel-header {
+    position: relative;
+    padding: 18px 18px 15px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf3;
+    z-index: 1;
+}
+
+/* Título */
+
+.notification-panel-header h3 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Texto debajo */
+
+.notification-panel-header span {
+    display: block;
+    margin-top: 3px;
+    color: #7b8797;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/*--------------BOTÓN MARCAR TODAS-------*/
+
+.mark-all-btn {
+    border: none;
+    background: transparent;
+    color: #42658e;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 5px 0;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+
+.mark-all-btn:hover {
+    color: #1d4f85;
+    text-decoration: underline;
+}
+
+/*------------- SECCIONES ----------------- */
+
+.notification-section {
+    padding: 13px 15px;
+}
+
+
+/* VIEJAS */
+
+.old-notifications-section {
+    background: #f8fafc;
+    border-top: 1px solid #e8edf3;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+/*------------------- TÍTULO DE SECCIÓN---------------*/
+
+.notification-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    color: #3c4858;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* Número */
+
+.notification-section-title > span:last-child {
+    min-width: 21px;
+    height: 21px;
+    padding: 0 6px;
+    border-radius: 20px;
+    background: #e8edf3;
+    color: #52657f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/*ELEMENTOS DE NOTIFICACIÓN*/
+
+.notification-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 7px;
+    box-sizing: border-box;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/*NUEVA NOTIFICACIÓN */
+
+.notification-item.new {
+    background: #f0f6ff;
+    border-color: #e0ebf9;
+}
+
+.notification-item.new:hover {
+    background: #e7f0fc;
+    border-color: #cdddf0;
+    transform: translateX(2px);
+}
+
+/*NOTIFICACIONES VIEJAS */
+
+.notification-item.old {
+    background: #ffffff;
+    border-color: #edf0f3;
+    opacity: 0.88;
+}
+
+.notification-item.old:hover {
+    background: #f5f7f9;
+    transform: translateX(2px);
+}
+
+/* Última notificación */
+
+.notification-item:last-child {
+    margin-bottom: 0;
+}
+
+
+/*ICONO*/
+
+.notification-item-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+/* Icono */
+
+.notification-item-icon i {
+    font-size: 13px;
+}
+
+/*COLORES DE ICONOS*/
+
+.notification-item-icon.success {
+    background: #4f8a6b;
+}
+
+.notification-item-icon.info {
+    background: #527aa8;
+}
+
+.notification-item-icon.warning {
+    background: #b28a55;
+}
+
+.notification-item-icon.danger {
+    background: #b45d62;
+}
+
+/*CONTENIDO*/
+
+.notification-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Título */
+
+.notification-item-content strong {
+    display: block;
+    margin: 0 0 3px;
+    color: #273447;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Mensaje */
+
+.notification-item-content p {
+    margin: 0;
+    color: #6d7888;
+    font-size: 10.5px;
+    line-height: 1.45;
+}
+
+/* Hora */
+
+.notification-time {
+    display: block;
+    margin-top: 5px;
+    color: #9aa4b2;
+    font-size: 9px;
+}
+
+/* PUNTO DE NOTIFICACIÓN NUEVA*/
+
+.notification-new-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    border-radius: 50%;
+    background: #ef4444;
+    margin-top: 5px;
+    box-shadow:
+        0 0 0 3px rgba(239, 68, 68, 0.10);
+}
+
+/*CUANDO NO HAY NOTIFICACIONES*/
+
+.empty-notifications {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 10px;
+    text-align: center;
+    color: #9aa4b2;
+}
+
+.empty-notifications i {
+    margin-bottom: 7px;
+    font-size: 22px;
+    color: #aab4c1;
+}
+
+.empty-notifications p {
+    margin: 0;
+    font-size: 11px;
+}
+
+/*SCROLL*/
+
+.notification-panel::-webkit-scrollbar,
+.old-notifications-section::-webkit-scrollbar {
+    width: 5px;
+}
+
+.notification-panel::-webkit-scrollbar-track,
+.old-notifications-section::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.notification-panel::-webkit-scrollbar-thumb,
+.old-notifications-section::-webkit-scrollbar-thumb {
+    background: #cbd3dd;
+    border-radius: 10px;
+}
+
+.notification-panel::-webkit-scrollbar-thumb:hover,
+.old-notifications-section::-webkit-scrollbar-thumb:hover {
+    background: #aeb8c5;
+}

@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Inventario | KRONOS</title>
-    <link rel="stylesheet" href="../../Assets/css/Inventario.css">
-    <link rel="stylesheet" href="../../Assets/css/panel-menu.css">
+    <link rel="stylesheet" href="../../Assets/css/Dashboard/Inventario.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/notificacion.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/panel-menu.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -16,11 +17,14 @@
     <aside class="sidebar">
         <div class="logo">
             <img src="../../Assets/Imagenes/logo.png" alt="KRONOS">
-            <div><strong>KRONOS</strong><span>Inventario</span></div>
+            <div>
+                <strong>KRONOS</strong>
+                <span>Inventario</span>
+            </div>
         </div>
         <nav>
             <a class="active" href="Inventario.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
-            <a href="#PerfilInventario.html"><i class="fa-solid fa-user"></i><span>Mi Perfil</span></a>
+            <a href="../../pages/Dashboard/Perfil.html"><i class="fa-solid fa-user"></i><span>Mi Perfil</span></a>
             <a href="#Productos.html"><i class="fa-solid fa-boxes-stacked"></i><span>Productos</span></a>
             <a href="#Entradas.html"><i class="fa-solid fa-arrow-right-to-bracket"></i><span>Entradas</span></a>
             <a href="#Salidas.html"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Salidas</span></a>
@@ -28,7 +32,7 @@
             <a href="#Reportes.html"><i class="fa-solid fa-chart-column"></i><span>Reportes</span></a>
             <a href="#Configuracion.html"><i class="fa-solid fa-gear"></i><span>Configuración</span></a>
         </nav>
-        <a id="cerrarSesion" class="logout" href="../Login.html"><i
+        <a id="cerrarSesion" class="logout" href="../../pages/Login.html"><i
                 class="fa-solid fa-right-from-bracket"></i><span>Cerrar Sesión</span></a>
     </aside>
 
@@ -37,16 +41,51 @@
 
             <div class="topbar-left">
                 <h1>Panel de Inventario</h1>
-                <p id="fechaActual"></p>
+                <p id="fechaActual" class="date"></p>
             </div>
-            <div class="topbar-right"><i class="fa-solid fa-bell notification"></i>
-                <div class="user-box">
-                    <img data-role-avatar src="../../Assets/Imagenes/Avatar 1.png" alt="Usuario">
-                    <div>
-                        <h4 id="inventarioNombre"> Encargado de Inventario</h4><small
-                            id="inventarioCorreo">inventario@kronos.com</small>
+            <div class="notification-container">
+                <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" id="notificationCount">
+                        0
+                    </span>
+                </button>
+                <div class="notification-panel" id="notificationPanel">
+                    <div class="notification-panel-header">
+                        <div>
+                            <h3>Notificaciones</h3>
+                            <span id="notificationSubtitle">0 nuevas</span>
+                        </div>
+                        <button id="markAllRead" class="mark-all-btn">
+                            Marcar todas como leídas
+                        </button>
+                    </div>
+                    <div class="notification-section">
+                        <div class="notification-section-title">
+                            <span>Nuevas</span>
+                            <span id="newNotificationCount">0</span>
+                        </div>
+
+                        <div id="newNotifications"></div>
+                    </div>
+                    <div class="notification-section old-notifications-section">
+                        <div class="notification-section-title">
+                            <span>Viejas</span>
+                            <span id="oldNotificationCount">0</span>
+                        </div>
+                        <div id="oldNotifications">
+                        </div>
                     </div>
                 </div>
+            </div>
+
+            <div class="user-box">
+                <img data-role-avatar src="../../Assets/Imagenes/Avatar 1.png" alt="Usuario">
+                <div>
+                    <h4 id="inventarioNombre"> Encargado de Inventario</h4><small
+                        id="inventarioCorreo">inventario@kronos.com</small>
+                </div>
+            </div>
         </header>
 
         <section class="welcome-panel">
@@ -94,6 +133,7 @@
                     <p>Stock Bajo</p>
                 </div>
             </div>
+
             <div class="stat-card entradas">
                 <div class="icon">
                     <i class="fa-solid fa-arrow-right-to-bracket"></i>
@@ -103,6 +143,7 @@
                     <p>Entradas del Mes</p>
                 </div>
             </div>
+            
             <div class="stat-card salidas">
                 <div class="icon">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
@@ -117,13 +158,10 @@
         <section class="dashboard-grid">
             <div class="card">
                 <div class="card-header">
-
                     <h2>Movimientos Recientes</h2>
-
                     <a href="Reportes.html">
                         Ver todo
                     </a>
-
                 </div>
                 <table>
                     <thead>
@@ -200,22 +238,15 @@
                             </div>
 
                             <span class="warning">Bajo</span>
-
                         </div>
-
                         <div class="stock-item">
-
                             <div>
                                 <h4>Fuente EVGA 600W</h4>
                                 <small>Disponible: 3 unidades</small>
                             </div>
-
                             <span class="danger">Crítico</span>
-
                         </div>
-
                     </div>
-
                 </div>
 
 
@@ -353,8 +384,9 @@
         </footer>
 
     </main>
-    <script src="../../Assets/js/Inventario.js"></script>
+    <script src="../../Assets/js/Dashboard/Inventario.js"></script>
     <script src="../../Assets/js/avatar-rol.js"></script>
+    <script src="../../Assets/js/notificacion.js"></script>
 </body>
 
 </html>

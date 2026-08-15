@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios | KRONOS</title>
+    <link rel="icon" href="../../../Assets/Imagenes/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../../../Assets/css/Panel/Administrador.css/usuario.css">
+    <link rel="stylesheet" href="../../../Assets/css/componentes/notificacion.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo-panel">
+            <img src="../../../Assets/Imagenes/Logo.png" alt="Logo KRONOS">
+            <div class="logo-text">
+                <h2>KRONOS</h2>
+                <span>Administración</span>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="../../../pages/Dashboard/Administrador.html" class="menu-item"><i
+                    class="fas fa-house"></i><span>Inicio</span></a>
+            <a href="../../../pages/Panel/administrativo/Perfil.html" class="menu-item"><i
+                    class="fas fa-user"></i><span>Mi Perfil</span></a>
+            <a href="../../../pages/Panel/administrativo/usuarios.html" class="menu-item active"><i
+                    class="fas fa-users"></i><span>Usuarios</span></a>
+            <a href="../../../pages/Panel/administrativo/equipo.html" class="menu-item"><i
+                    class="fas fa-laptop"></i><span>Equipos</span></a>
+            <a href="../../../pages/Panel/administrativo/inventario.html" class="menu-item"><i
+                    class="fas fa-boxes-stacked"></i><span>Inventario</span></a>
+            <a href="../../../pages/Panel/administrativo/ordenes-servicio.html" class="menu-item"><i
+                    class="fas fa-file-lines"></i><span>Órdenes de Servicio</span></a>
+            <a href="../../../pages/Panel/administrativo/reportes.html" class="menu-item"><i
+                    class="fas fa-chart-column"></i><span>Reportes</span></a>
+            <a href="../../../pages/Panel/administrativo/configuracion.html" class="menu-item"><i
+                    class="fas fa-gear"></i><span>Configuración</span></a>
+        </nav>
+
+        <!-- CERRAR SESIÓN -->
+
+        <a href="../../Login.html" class="logout"><i class="fas fa-right-from-bracket"></i><span>Cerrar
+                sesión</span></a>
+    </aside>
+
+    <!-- ----------------------------------------------------------=========
+         CONTENIDO
+    ----------------------------------------------------------========== -->
+
+    <main class="content">
+
+
+        <!-- ----------------------------------------------------------=====
+             TOPBAR
+        ----------------------------------------------------------====== -->
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <span class="section-label">
+                    GESTIÓN DEL SISTEMA
+                </span>
+
+                <h1>
+                    Usuarios
+                </h1>
+
+                <p>
+                    Administra los usuarios registrados en KRONOS.
+                </p>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <!-- BUSCADOR -->
+
+                <div class="search-box">
+
+                    <i class="fas fa-search"></i>
+
+                    <input type="text" id="searchInput" placeholder="Buscar usuario...">
+
+                </div>
+
+
+                <!-- NOTIFICACIONES -->
+                <div class="notification-container">
+                    <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">
+                            0
+                        </span>
+                    </button>
+
+                    <div class="notification-panel" id="notificationPanel">
+                        <div class="notification-panel-header">
+                            <div>
+                                <h3>
+                                    Notificaciones
+                                </h3>
+                                <span id="notificationSubtitle">
+                                    0 nuevas
+                                </span>
+                            </div>
+                            <button id="markAllRead" class="mark-all-btn">
+                                Marcar todas como leídas
+                            </button>
+                        </div>
+
+
+                        <div class="notification-section">
+                            <div class="notification-section-title">
+                                <span>
+                                    Nuevas
+                                </span>
+                                <span id="newNotificationCount">
+                                    0
+                                </span>
+                            </div>
+
+                            <div id="newNotifications">
+                                <!-- JS INSERTARÁ LAS NOTIFICACIONES -->
+                            </div>
+                        </div>
+
+                        <!-- ----------------------------------------------------------=
+                             VIEJAS
+                        ----------------------------------------------------------== -->
+                        <div class="notification-section old-notifications-section">
+                            <div class="notification-section-title">
+                                <span>
+                                    Viejas
+                                </span>
+                                <span id="oldNotificationCount">
+                                    0
+                                </span>
+                            </div>
+
+                            <div id="oldNotifications">
+                                <!-- JS INSERTARÁ LAS NOTIFICACIONES -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- PERFIL PEQUEÑO -->
+
+            <div class="top-user">
+
+                <div class="top-user-avatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong id="topUserName">
+                        Administrador
+                    </strong>
+
+                    <span id="topUserRole">
+                        Administrador
+                    </span>
+
+                </div>
+
+            </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ----------------------------------------------------------=====
+             CONTENIDO USUARIOS
+        ----------------------------------------------------------====== -->
+
+        <section class="users-page">
+
+
+            <!-- ----------------------------------------------------------=
+                 ENCABEZADO
+            ----------------------------------------------------------== -->
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h2>
+                        Usuarios registrados
+                    </h2>
+
+                    <p>
+                        Gestiona los usuarios y sus permisos dentro
+                        del sistema.
+                    </p>
+
+                </div>
+
+
+                <button class="btn-primary" id="newUserBtn">
+
+                    <i class="fas fa-user-plus"></i>
+
+                    Nuevo usuario
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ----------------------------------------------------------=
+                 ESTADÍSTICAS
+            ----------------------------------------------------------== -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+
+                        <i class="fas fa-users"></i>
+
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Total usuarios
+                        </span>
+
+                        <strong id="totalUsers">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+
+                        <i class="fas fa-user-check"></i>
+
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Usuarios activos
+                        </span>
+
+                        <strong id="activeUsers">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon red">
+
+                        <i class="fas fa-user-xmark"></i>
+
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Usuarios inactivos
+                        </span>
+
+                        <strong id="inactiveUsers">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+
+                        <i class="fas fa-user-tag"></i>
+
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Roles registrados
+                        </span>
+
+                        <strong id="totalRoles">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ----------------------------------------------------------=
+                 FILTROS
+            ----------------------------------------------------------== -->
+
+            <div class="filters-card">
+
+                <div class="filter-group">
+
+                    <label for="roleFilter">
+                        Rol
+                    </label>
+
+                    <select id="roleFilter">
+
+                        <option value="todos">
+                            Todos
+                        </option>
+
+                        <option value="Administrador">
+                            Administrador
+                        </option>
+
+                        <option value="Técnico">
+                            Técnico
+                        </option>
+
+                        <option value="Atención al Cliente">
+                            Atención al Cliente
+                        </option>
+
+                        <option value="Inventario">
+                            Inventario
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="statusFilter">
+                        Estado
+                    </label>
+
+                    <select id="statusFilter">
+
+                        <option value="todos">
+                            Todos
+                        </option>
+
+                        <option value="Activo">
+                            Activos
+                        </option>
+
+                        <option value="Inactivo">
+                            Inactivos
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button class="clear-filter" id="clearFilters">
+
+                    <i class="fas fa-rotate-left"></i>
+
+                    Limpiar filtros
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ----------------------------------------------------------=
+                 TABLA
+            ----------------------------------------------------------== -->
+
+            <div class="table-card">
+
+
+                <div class="table-header">
+
+                    <div>
+
+                        <h3>
+                            Lista de usuarios
+                        </h3>
+
+                        <p>
+                            Usuarios registrados actualmente
+                        </p>
+
+                    </div>
+
+
+                    <span class="user-counter" id="tableCounter">
+
+                        0 usuarios
+
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="users-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Usuario
+                                </th>
+
+                                <th>
+                                    Documento
+                                </th>
+
+                                <th>
+                                    Correo
+                                </th>
+
+                                <th>
+                                    Rol
+                                </th>
+
+                                <th>
+                                    Estado
+                                </th>
+
+                                <th>
+                                    Registro
+                                </th>
+
+                                <th>
+                                    Acciones
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="usersTableBody">
+
+                            <!-- JS -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- SIN RESULTADOS -->
+
+                <div class="empty-state" id="emptyState" hidden>
+
+                    <i class="fas fa-users-slash"></i>
+
+                    <h3>
+                        No se encontraron usuarios
+                    </h3>
+
+                    <p>
+                        Intenta cambiar los filtros o registrar
+                        un nuevo usuario.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ----------------------------------------------------------=====
+             MODAL NUEVO USUARIO
+        ----------------------------------------------------------====== -->
+
+        <div class="modal-overlay" id="userModal" hidden>
+
+            <div class="user-modal">
+
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h2>
+                            Nuevo usuario
+                        </h2>
+
+                        <p>
+                            Registra un nuevo usuario en KRONOS.
+                        </p>
+
+                    </div>
+
+
+                    <button class="modal-close" id="closeModal">
+
+                        <i class="fas fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+
+
+                <form id="userForm">
+
+
+                    <div class="form-grid">
+
+
+                        <!-- NOMBRE -->
+
+                        <div class="form-field">
+
+                            <label for="userName">
+                                Nombre completo
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fas fa-user"></i>
+
+                                <input type="text" id="userName" placeholder="Nombre completo" required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DOCUMENTO -->
+
+                        <div class="form-field">
+
+                            <label for="userDocument">
+                                Documento
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fas fa-id-card"></i>
+
+                                <input type="text" id="userDocument" placeholder="Número de documento" required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CORREO -->
+
+                        <div class="form-field">
+
+                            <label for="userEmail">
+                                Correo electrónico
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fas fa-envelope"></i>
+
+                                <input type="email" id="userEmail" placeholder="correo@ejemplo.com" required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- TELÉFONO -->
+
+                        <div class="form-field">
+
+                            <label for="userPhone">
+                                Teléfono
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fas fa-phone"></i>
+
+                                <input type="text" id="userPhone" placeholder="Número de teléfono">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- USUARIO -->
+
+                        <div class="form-field">
+
+                            <label for="userUsername">
+                                Nombre de usuario
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fas fa-at"></i>
+
+                                <input type="text" id="userUsername" placeholder="Nombre de usuario" required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ROL -->
+
+                        <div class="form-field">
+
+                            <label for="userRole">
+                                Rol
+                            </label>
+
+                            <div class="input-wrapper select-wrapper">
+
+                                <i class="fas fa-user-tag"></i>
+
+                                <select id="userRole" required>
+
+                                    <option value="">
+                                        Seleccione un rol
+                                    </option>
+
+                                    <option value="Administrador">
+                                        Administrador
+                                    </option>
+
+                                    <option value="Técnico">
+                                        Técnico
+                                    </option>
+
+                                    <option value="Atención al Cliente">
+                                        Atención al Cliente
+                                    </option>
+
+                                    <option value="Inventario">
+                                        Inventario
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONTRASEÑA -->
+
+                        <div class="form-field">
+
+                            <label for="userPassword">
+                                Contraseña
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fas fa-lock"></i>
+
+                                <input type="password" id="userPassword" placeholder="Contraseña" required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ESTADO -->
+
+                        <div class="form-field">
+
+                            <label for="userStatus">
+                                Estado
+                            </label>
+
+                            <div class="input-wrapper select-wrapper">
+
+                                <i class="fas fa-circle-check"></i>
+
+                                <select id="userStatus">
+
+                                    <option value="Activo">
+                                        Activo
+                                    </option>
+
+                                    <option value="Inactivo">
+                                        Inactivo
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="modal-actions">
+
+                        <button type="button" class="btn-secondary" id="cancelModal">
+
+                            Cancelar
+
+                        </button>
+
+
+                        <button type="submit" class="btn-primary">
+
+                            <i class="fas fa-user-plus"></i>
+
+                            Registrar usuario
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ----------------------------------------------------------=====
+             TOAST
+        ----------------------------------------------------------====== -->
+
+        <div class="toast" id="toast">
+
+            <div class="toast-icon">
+
+                <i class="fas fa-check"></i>
+
+            </div>
+
+            <div>
+
+                <strong id="toastTitle">
+                    Operación realizada
+                </strong>
+
+                <span id="toastMessage">
+                    Cambios guardados correctamente.
+                </span>
+
+            </div>
+
+            <button id="closeToast">
+
+                <i class="fas fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../../../Assets/js/Panel/administrador/usuarios.js"></script>
+    <script src="../../../Assets/js/componente/notificacion.js"></script>
+
+</body>
+
+</html>

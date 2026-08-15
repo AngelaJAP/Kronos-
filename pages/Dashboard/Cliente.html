@@ -5,45 +5,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi cuenta | KRONOS</title>
-    <link rel="stylesheet" href="../../Assets/css/Cliente.css">
-    <link rel="stylesheet" href="../../Assets/css/panel-menu.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="../../Assets/css/Dashboard/Cliente.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/panel-menu.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/notificacion.css">
 </head>
 
 <body>
+
     <aside class="sidebar">
-        <div class="brand"><img src="../../Assets/Imagenes/Logo.png" alt="KRONOS">
-            <div><strong>KRONOS</strong><span>Portal del cliente</span></div>
+        <div class="brand">
+            <img src="../../Assets/Imagenes/Logo.png" alt="KRONOS">
+            <div>
+                <strong>KRONOS</strong>
+                <span>Cliente</span>
+            </div>
         </div>
-        <nav><a class="active" href="Cliente.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+
+        <nav>
+            <a class="active" href="Cliente.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+            <a href="../../pages/Dashboard/Perfil.html"><i class="fa-solid fa-user"></i><span>Mi perfil</span></a>
             <a href="#equipos"><i class="fa-solid fa-laptop"></i><span>Mis equipos</span></a>
             <a href="#servicios"><i class="fa-solid fa-screwdriver-wrench"></i><span>Mis servicios</span></a>
             <a href="#solicitud"><i class="fa-solid fa-circle-plus"></i><span>Nueva solicitud</span></a>
-            <a href="#perfil"><i class="fa-solid fa-user"></i><span>Mi perfil</span></a
-        ></nav>
-        <a id="cerrarSesionCliente" class="logout" href="../Login.html"><i
+
+        </nav>
+        <a id="cerrarSesionCliente" class="logout" href="../../pages/Login.html"><i
                 class="fa-solid fa-right-from-bracket"></i><span>Cerrar sesión</span></a>
     </aside>
-    
+
     <main class="content">
         <header class="topbar">
             <div>
-                <p class="eyebrow">MI PORTAL</p>
-                <h1 id="saludoCliente">Hola</h1>
+                <p class="eyebrow">PANEL DE CLIENTE</p>
+                <h1 id="saludoCliente"> Hola</h1>
                 <p id="fechaCliente" class="date"></p>
             </div>
-            <div class="top-user" id="perfil"><i class="fa-regular fa-bell"></i><img data-role-avatar
-                    src="../../Assets/Imagenes/Avatar 1.png" alt="Perfil">
-                <div><strong id="clienteNombre">Cliente</strong><span id="clienteCorreo">cliente@kronos.com</span></div>
+            <div class="notification-container">
+                <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" id="notificationCount">
+                        0
+                    </span>
+                </button>
+
+                <div class="notification-panel" id="notificationPanel">
+                    <div class="notification-panel-header">
+                        <div>
+                            <h3>Notificaciones</h3>
+                            <span id="notificationSubtitle">0 nuevas</span>
+                        </div>
+                        <button id="markAllRead" class="mark-all-btn">
+                            Marcar todas como leídas
+                        </button>
+                    </div>
+                    <div class="notification-section">
+                        <div class="notification-section-title">
+                            <span>Nuevas</span>
+                            <span id="newNotificationCount">0</span>
+                        </div>
+
+                        <div id="newNotifications"></div>
+                    </div>
+                    <div class="notification-section old-notifications-section">
+                        <div class="notification-section-title">
+                            <span>Viejas</span>
+                            <span id="oldNotificationCount">0</span>
+                        </div>
+                        <div id="oldNotifications">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="top-user" id="perfil">
+                <img data-role-avatar src="../../Assets/Imagenes/Avatar 1.png" alt="Perfil">
+                <div>
+                    <strong id="clienteNombre">Cliente</strong>
+                    <span id="clienteCorreo">cliente@kronos.com</span>
+                </div>
             </div>
         </header>
+
         <section class="hero">
-            <div><span><i class="fa-solid fa-shield-heart"></i> Seguimiento en línea</span>
+            <div>
+                <span><i class="fa-solid fa-shield-heart"></i> Seguimiento en línea</span>
                 <h2>Tu servicio técnico, siempre bajo control.</h2>
-                <p>Consulta el estado de tus equipos, revisa diagnósticos y solicita soporte desde un solo lugar.</p><a
-                    href="#solicitud" class="primary-btn">Solicitar servicio <i class="fa-solid fa-arrow-right"></i></a>
+                <p>Consulta el estado de tus equipos, revisa diagnósticos y
+                    solicita soporte desde un solo lugar.</p>
+                <a href="#solicitud" class="primary-btn">Solicitar servicio
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
             </div><img src="../../Assets/Imagenes/Cliente.png" alt="Cliente KRONOS">
         </section>
         <section class="stats">
@@ -151,8 +205,9 @@
         </section>
         <footer>© 2026 KRONOS · Portal del cliente</footer>
     </main>
-    <script src="../../Assets/js/Cliente.js"></script>
-    <script src="../../Assets/js/avatar-rol.js"></script>
+    <script src="../../Assets/js/Dashboard/Cliente.js"></script>
+    <script src="../../Assets/js/componente/avatar-rol.js"></script>
+    <script src="../../Assets/js/componente/notificacion.js"></script>
 </body>
 
 </html>

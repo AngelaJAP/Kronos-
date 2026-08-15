@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Atención al Cliente | KRONOS</title>
-    <link rel="stylesheet" href="../../Assets/css/AtencioCliente.css">
-    <link rel="stylesheet" href="../../Assets/css/panel-menu.css">
+    <link rel="stylesheet" href="../../Assets/css/Dashboard/AtencioCliente.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/notificacion.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/panel-menu.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -24,7 +25,7 @@
         </div>
         <nav>
             <a class="active" href="AtencionCliente.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
-            <a href="PerfilAtencioCliente.html"><i class="fa-solid fa-user"></i><span>Mi Perfil</span></a>
+            <a href="../Perfiles/perfil.html"><i class="fa-solid fa-user"></i><span>Mi Perfil</span></a>
             <a href="Clientes.html"><i class="fa-solid fa-users"></i><span>Clientes</span></a>
             <a href="RegistrarOrden.html"><i class="fa-solid fa-file-circle-plus"></i><span>Registrar Orden</span></a>
             <a href="ConsultarEquipos.html"><i class="fa-solid fa-laptop"></i><span>Consultar Equipos</span></a>
@@ -43,19 +44,49 @@
                     Lunes, 10 de agosto de 2026
                 </p>
             </div>
-
             <div class="topbar-right">
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input type="text" placeholder="Buscar cliente, equipo o orden...">
                 </div>
+                <div class="notification-container">
+                    <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">
+                            0
+                        </span>
+                    </button>
 
-                <div class="notification">
-                    <i class="fa-solid fa-bell"></i>
-                    <span class="badge">
-                        3
-                    </span>
+                    <div class="notification-panel" id="notificationPanel">
+                        <div class="notification-panel-header">
+                            <div>
+                                <h3>Notificaciones</h3>
+                                <span id="notificationSubtitle">0 nuevas</span>
+                            </div>
+                            <button id="markAllRead" class="mark-all-btn">
+                                Marcar todas como leídas
+                            </button>
+                        </div>
+                        <div class="notification-section">
+                            <div class="notification-section-title">
+                                <span>Nuevas</span>
+                                <span id="newNotificationCount">0</span>
+                            </div>
+
+                            <div id="newNotifications"></div>
+                        </div>
+                        <div class="notification-section old-notifications-section">
+                            <div class="notification-section-title">
+                                <span>Viejas</span>
+                                <span id="oldNotificationCount">0</span>
+                            </div>
+                            <div id="oldNotifications">
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+
 
                 <div class="user-box">
                     <img data-role-avatar src="../../Assets/Imagenes/Avatar 3.png" alt="Usuario">
@@ -527,8 +558,9 @@
         </footer>
 
     </main>
-    <script src="../../Assets/js/atencion.js"></script>
-    <script src="../../Assets/js/avatar-rol.js"></script>
+    <script src="../../Assets/js/Dashboard/atencion.js"></script>
+    <script src="../../Assets/js/componente/notificacion.js"></script>
+    <script src="../../Assets/js/componente/avatar-rol.js"></script>
 </body>
 
 </html>

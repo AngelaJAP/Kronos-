@@ -1,3 +1,5 @@
+/*--------------- KRONOS - PANEL CLIENTE -------------------*/
+
 :root {
     --ink: #1f2937;
     --muted: #64748b;
@@ -21,6 +23,8 @@ body {
     color: var(--ink)
 }
 
+/*--------------- SIDEBAR ----------*/
+
 .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
@@ -31,6 +35,8 @@ body {
     background: #1f2937;
     color: #fff
 }
+
+/*------------- LOGO ----------*/
 
 .brand {
     display: flex;
@@ -99,11 +105,15 @@ body {
     color: #fff
 }
 
+/*---------------- CONTENIDO ------------------*/
+
 .content {
     width: calc(100% - 250px);
     margin-left: 250px;
     padding: 30px
 }
+
+/*------------------- TOPBAR -------------*/
 
 .topbar,
 .panel,
