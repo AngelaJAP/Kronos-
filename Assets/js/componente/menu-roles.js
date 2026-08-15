@@ -870,9 +870,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // ----------------------------------------------------------========
-    // 18. INFORMACIÓN EN CONSOLA
-    // ----------------------------------------------------------========
+    // -------------------- 18. INFORMACIÓN EN CONSOLA ---------------------------
 
     console.log(
         "-----------------------------=============="
@@ -883,7 +881,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     console.log(
-        "-----------------------------=============="
+        "-----------------------------------"
     );
 
     console.log(
@@ -907,7 +905,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     console.log(
-        "-----------------------------=============="
+        "------------------------------------"
     );
 
 });

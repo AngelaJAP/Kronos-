@@ -62,7 +62,7 @@ body {
 }
 
 .brand span {
-    font-size: 12px;
+    font-size: 13px;
     color: #cbd5e1
 }
 
@@ -135,7 +135,7 @@ body {
 
 .eyebrow {
     color: var(--brand);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: .11em
 }
@@ -181,7 +181,7 @@ body {
 }
 
 .top-user span {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted)
 }
 
@@ -203,7 +203,7 @@ body {
 }
 
 .hero span {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     color: #dbeafe
 }
@@ -284,7 +284,7 @@ body {
 .stats p {
     margin-top: 2px;
     color: var(--muted);
-    font-size: 12px
+    font-size: 13px
 }
 
 .panel {
@@ -352,7 +352,7 @@ body {
 }
 
 .equipment p {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
     margin: 2px 0 7px
 }
@@ -369,7 +369,7 @@ body {
     display: inline-flex;
     padding: 5px 9px;
     border-radius: 99px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600
 }
 
@@ -435,7 +435,7 @@ body {
 
 .status-line p span {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
     margin-top: 2px
 }
 
@@ -540,7 +540,7 @@ body {
 }
 
 .timeline span {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
     margin-top: 2px
 }
@@ -549,7 +549,7 @@ footer {
     text-align: center;
     padding: 5px 0 20px;
     color: var(--muted);
-    font-size: 12px
+    font-size: 13px
 }
 
 @media(max-width:1050px) {

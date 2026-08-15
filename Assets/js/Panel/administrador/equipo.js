@@ -1,6 +1,6 @@
 /* ----------------------------------------------------------=========
    KRONOS
-   EQUIPOS - JAVASCRIPT
+   EQUIPOS 
 ----------------------------------------------------------========= */
 
 
@@ -1538,7 +1538,7 @@ toastStyles.textContent = `
 
     color: #263238;
 
-    font-size: 9px;
+    font-size: 13px;
 
 }
 
@@ -1547,7 +1547,7 @@ toastStyles.textContent = `
 
     color: #929da6;
 
-    font-size: 8px;
+    font-size: 12px;
 
 }
 
@@ -1560,7 +1560,7 @@ toastStyles.textContent = `
 
     cursor: pointer;
 
-    font-size: 11px;
+    font-size: 13px;
 
 }
 

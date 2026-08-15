@@ -8,28 +8,20 @@
     --primary: #174d73;
     --primary-dark: #123b59;
     --primary-light: #eaf3f8;
-
     --background: #f3f6fa;
     --white: #ffffff;
-
     --text: #263238;
     --text-light: #68747d;
     --text-muted: #9aa3ad;
-
     --border: #e1e6eb;
-
     --success: #22a06b;
     --success-light: #eaf8f1;
-
     --danger: #dc3545;
     --danger-light: #fff0f1;
-
     --warning: #e5a100;
     --warning-light: #fff8e5;
-
     --purple: #7656a6;
     --purple-light: #f1ecf8;
-
     --shadow:
         0 4px 18px rgba(23, 77, 115, .06);
     --shadow-hover:
@@ -71,9 +63,7 @@ a {
 }
 
 
-/* ----------------------------------------------------------=========
-   SIDEBAR
-----------------------------------------------------------========= */
+/* ---------------------  SIDEBAR ----------------------------- */
 
 .sidebar {
     position: fixed;
@@ -88,111 +78,70 @@ a {
     border-radius: 0 6px 6px 0;
 }
 
-
-/* ----------------------------------------------------------=========
-   LOGO
-----------------------------------------------------------========= */
+/* ------------------------------ LOGO ----------------------------------*/
 
 .logo-panel {
-
     height: 87px;
-
     padding: 0 20px;
-
     display: flex;
     align-items: center;
-
     gap: 11px;
-
     border-bottom: 1px solid rgba(255,255,255,.10);
 }
 
 .logo-panel img {
-
     width: 42px;
     height: 42px;
-
     object-fit: contain;
 }
 
 .logo-text {
-
     display: flex;
     flex-direction: column;
 }
 
 .logo-text h2 {
-
     font-size: 19px;
-
     line-height: 1;
-
     font-weight: 700;
-
     letter-spacing: 1px;
-
     color: #ffffff;
 }
 
 .logo-text span {
-
     margin-top: 4px;
-
     color: #d1d7df;
-
-    font-size: 9px;
-
+    font-size: 13px;
     font-weight: 500;
 }
 
-
-/* ----------------------------------------------------------=========
-   MENÚ
-----------------------------------------------------------========= */
+/* ------------- MENÚ -----------------------------------------*/
 
 .sidebar-menu {
-
     flex: 1;
-
     padding: 24px 10px;
-
     display: flex;
     flex-direction: column;
-
     gap: 5px;
-
     overflow-y: auto;
 }
 
 .menu-item {
-
     min-height: 43px;
-
     padding: 0 14px;
-
     display: flex;
-
     align-items: center;
-
     gap: 13px;
-
     border-radius: 8px;
-
     color: #e3e8ef;
-
-    font-size: 11px;
-
+    font-size: 13px;
     font-weight: 500;
-
     transition: all .2s ease;
 }
 
 .menu-item i {
-
     width: 18px;
-
     text-align: center;
-
     font-size: 13px;
 }
 
@@ -236,7 +185,7 @@ a {
 
     color: #ff9b9b;
 
-    font-size: 11px;
+    font-size: 13px;
 
     font-weight: 500;
 
@@ -308,7 +257,7 @@ a {
 
     color: var(--primary);
 
-    font-size: 9px;
+    font-size: 13px;
 
     font-weight: 600;
 
@@ -332,7 +281,7 @@ a {
 
     color: var(--text-muted);
 
-    font-size: 9px;
+    font-size: 13px;
 }
 
 
@@ -391,7 +340,7 @@ a {
 
     color: #9aa3ab;
 
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .search-box input {
@@ -406,7 +355,7 @@ a {
 
     color: var(--text);
 
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .search-box input::placeholder {
@@ -537,7 +486,7 @@ a {
 
     color: var(--text-muted);
 
-    font-size: 9px;
+    font-size: 13px;
 }
 
 .summary-info strong {
@@ -550,10 +499,8 @@ a {
 }
 
 .summary-info small {
-
     color: var(--text-muted);
-
-    font-size: 8px;
+    font-size: 12px;
 }
 
 
@@ -642,7 +589,7 @@ a {
 
     color: var(--text-muted);
 
-    font-size: 9px;
+    font-size: 13px;
 }
 
 
@@ -675,7 +622,7 @@ a {
 
     color: var(--text-muted);
 
-    font-size: 9px;
+    font-size: 13px;
 
     font-weight: 600;
 
@@ -717,7 +664,7 @@ a {
 
     color: #8d99a4;
 
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .input-wrapper input,
@@ -735,7 +682,7 @@ a {
 
     color: var(--text);
 
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .filter-actions {
@@ -766,7 +713,7 @@ a {
 
     border-radius: 7px;
 
-    font-size: 9px;
+    font-size: 13px;
 
     font-weight: 600;
 
@@ -853,7 +800,7 @@ a {
 
     color: var(--text-muted);
 
-    font-size: 9px;
+    font-size: 13px;
 }
 
 .chart-menu {
@@ -881,7 +828,7 @@ a {
 
     border-radius: 5px;
 
-    font-size: 8px;
+    font-size: 12px;
 
     font-weight: 600;
 }
@@ -919,14 +866,14 @@ a {
 
     color: #68747d;
 
-    font-size: 9px;
+    font-size: 13px;
 }
 
 .status-row strong {
 
     color: var(--text);
 
-    font-size: 9px;
+    font-size: 13px;
 
     text-align: right;
 }
@@ -1027,7 +974,7 @@ a {
 
     color: var(--text-muted);
 
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .bar-container {
@@ -1090,7 +1037,7 @@ a {
 
     color: var(--text);
 
-    font-size: 7px;
+    font-size: 12px;
 
     white-space: nowrap;
 }
@@ -1117,7 +1064,7 @@ a {
 
     color: var(--primary);
 
-    font-size: 9px;
+    font-size: 13px;
 
     font-weight: 600;
 
@@ -1156,7 +1103,7 @@ th {
 
     color: #8c969f;
 
-    font-size: 7px;
+    font-size: 12px;
 
     font-weight: 600;
 
@@ -1173,7 +1120,7 @@ td {
 
     color: #69747d;
 
-    font-size: 9px;
+    font-size: 13px;
 
     border-bottom: 1px solid #edf0f2;
 }
@@ -1241,7 +1188,7 @@ tbody tr:hover {
 
     color: var(--text);
 
-    font-size: 9px;
+    font-size: 13px;
 
     font-weight: 600;
 }
@@ -1250,7 +1197,7 @@ tbody tr:hover {
 
     color: var(--text-muted);
 
-    font-size: 7px;
+    font-size: 12px;
 }
 
 .format {
@@ -1261,7 +1208,7 @@ tbody tr:hover {
 
     border-radius: 5px;
 
-    font-size: 7px;
+    font-size: 12px;
 
     font-weight: 600;
 }
@@ -1356,7 +1303,7 @@ tbody tr:hover {
 
     color: var(--text-muted);
 
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .pagination {
@@ -1388,7 +1335,7 @@ tbody tr:hover {
 
     color: #68747d;
 
-    font-size: 8px;
+    font-size: 12px;
 
     cursor: pointer;
 }
@@ -1438,7 +1385,7 @@ tbody tr:hover {
 
     color: var(--primary);
 
-    font-size: 12px;
+    font-size: 13px;
 
     letter-spacing: .7px;
 }
@@ -1449,7 +1396,7 @@ tbody tr:hover {
 
     color: var(--text-muted);
 
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .footer-right {
@@ -1461,7 +1408,7 @@ tbody tr:hover {
 
     color: var(--text);
 
-    font-size: 9px;
+    font-size: 13px;
 
     font-weight: 500;
 }
@@ -1470,7 +1417,7 @@ tbody tr:hover {
 
     color: var(--text-muted);
 
-    font-size: 7px;
+    font-size: 12px;
 }
 
 

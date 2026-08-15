@@ -1,4 +1,4 @@
-/* ----------------- KRONOS CONFIGURACIÓN - JAVASCRIPT --------------------- */
+/* ----------------- KRONOS CONFIGURACIÓN --------------------- */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -583,19 +583,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         .settings-toast-content strong {
             color: #263238;
-            font-size: 10px;
+            font-size: 13px;
         }
 
         .settings-toast-content span {
             color: #9aa3ad;
-            font-size: 8px;
+            font-size: 12px;
         }
 
         .settings-toast-close {
             background: transparent;
             color: #9aa3aa;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 13px;
         }
 
         @media(max-width:550px) {

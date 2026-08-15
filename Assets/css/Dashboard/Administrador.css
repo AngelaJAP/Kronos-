@@ -52,7 +52,7 @@ body {
 }
 
 .logo-panel span {
-    font-size: 12px;
+    font-size: 13px;
     color: #cbd5e1
 }
 
@@ -127,7 +127,7 @@ body {
 }
 
 .topbar-left h1 {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     color: blue;
     letter-spacing: .11em
@@ -172,7 +172,7 @@ body {
     display: inline-flex;
     align-items: center;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -1033,7 +1033,7 @@ footer p {
 
 footer small {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .footer-left {

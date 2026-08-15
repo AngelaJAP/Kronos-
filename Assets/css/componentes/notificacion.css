@@ -56,7 +56,7 @@
     color: #ffffff;
     border: 2px solid #ffffff;
     font-family: "Poppins", sans-serif;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -165,7 +165,7 @@
     display: block;
     margin-top: 3px;
     color: #7b8797;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 400;
 }
 
@@ -176,7 +176,7 @@
     background: transparent;
     color: #42658e;
     font-family: "Poppins", sans-serif;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 500;
     cursor: pointer;
     padding: 5px 0;
@@ -214,7 +214,7 @@
     justify-content: space-between;
     margin-bottom: 9px;
     color: #3c4858;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
 }
 
@@ -231,7 +231,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -338,7 +338,7 @@
     display: block;
     margin: 0 0 3px;
     color: #273447;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -357,7 +357,7 @@
     display: block;
     margin-top: 5px;
     color: #9aa4b2;
-    font-size: 9px;
+    font-size: 13px;
 }
 
 /* PUNTO DE NOTIFICACIÓN NUEVA*/
@@ -393,7 +393,7 @@
 
 .empty-notifications p {
     margin: 0;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /*SCROLL*/

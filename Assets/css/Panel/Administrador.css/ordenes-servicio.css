@@ -29,6 +29,7 @@
     box-sizing: border-box;
 }
 
+
 html {
     scroll-behavior: smooth;
 }
@@ -42,8 +43,7 @@ body {
 
 button,
 input,
-select,
-textarea {
+select {
     font-family: inherit;
 }
 
@@ -55,36 +55,40 @@ a {
     text-decoration: none;
 }
 
-/*------------------------- SIDEBAR --------------------------*/
+/* ----------------------------------------------------------=========
+   SIDEBAR
+----------------------------------------------------------========= */
 
 .sidebar {
     position: fixed;
     top: 0;
     left: 0;
-    width: 125px;
+    width: 245px;
     height: 100vh;
-    background: #202b3b;
+    padding: 0 10px;
+    background: var(--sidebar);
     display: flex;
     flex-direction: column;
     z-index: 1000;
-    border-radius: 0 6px 6px 0;
+    border-radius: 0 7px 7px 0;
 }
 
-/* ------------------------------ LOGO ------------------------*/
+/* ----------------------------------------------------------=========
+   LOGO
+----------------------------------------------------------========= */
 
 .logo-panel {
     height: 87px;
-    margin: 0 9px;
+    padding: 0 13px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 7px;
+    gap: 10px;
     border-bottom: 1px solid rgba(255,255,255,.12);
 }
 
 .logo-panel img {
-    width: 29px;
-    height: 29px;
+    width: 37px;
+    height: 37px;
     object-fit: contain;
 }
 
@@ -94,78 +98,112 @@ a {
 }
 
 .logo-text h2 {
-    color: white;
-    font-size: 16px;
-    line-height: 1;
+    color: #ffffff;
+    font-size: 22px;
     font-weight: 700;
+    line-height: 1;
+    letter-spacing: .5px;
 }
 
 .logo-text span {
-    margin-top: 3px;
-    color: #dbe3ed;
-    font-size: 11px;
+    margin-top: 4px;
+    color: #dce5ed;
+    font-size: 13px;
+    font-weight: 400;
 }
 
-/* --------------------- MENÚ ---------------------------------*/
+/* ----------------------------------------------------------=========
+   MENÚ
+----------------------------------------------------------========= */
 
 .sidebar-menu {
     flex: 1;
-    padding: 20px 8px;
+    padding: 20px 2px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
+    overflow-y: auto;
 }
 
 .menu-item {
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 40px;
+    padding: 0 13px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 13px;
     border-radius: 7px;
-    color: #edf2f7;
-    font-size: 11px;
+    color: #eef3f8;
+    font-size: 14px;
     font-weight: 400;
-    transition: .2s ease;
+    transition: all .2s ease;
 }
 
 .menu-item i {
-    width: 15px;
+    width: 16px;
     text-align: center;
-    font-size: 11px;
+    color: #dce7f1;
+    font-size: 14px;
 }
 
 .menu-item:hover {
-    background: #2c394d;
+    background: var(--sidebar-hover);
+    color: #ffffff;
 }
 
 .menu-item.active {
-    background: #3a485e;
-    color: white;
+    background: var(--sidebar-active);
+    color: #cdbdbd;
     font-weight: 600;
 }
 
-/* ---------------------------- LOGOUT ---------------------------*/
+.menu-item.active i {
+    color: #383434;
+}
+
+/* ----------------------------------------------------------=========
+   CERRAR SESIÓN
+----------------------------------------------------------========= */
 
 .logout {
-    margin: 12px 8px;
-    min-height: 38px;
-    padding: 0 12px;
+    min-height: 44px;
+    margin: 0 2px 10px;
+    padding: 0 13px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 13px;
     border-radius: 7px;
     color: #ffb2b8;
-    font-size: 11px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: .2s ease;
 }
 
 .logout i {
-    width: 15px;
+    width: 16px;
     text-align: center;
+    font-size: 13px;
 }
 
 .logout:hover {
     background: rgba(220,53,69,.12);
+    color: #ff6f79;
+}
+
+/* ----------------------------------------------------------=========
+   SCROLLBAR SIDEBAR
+----------------------------------------------------------========= */
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,.15);
+    border-radius: 10px;
 }
 
 /* ---------------------- CONTENT -------------------------*/
@@ -196,7 +234,7 @@ a {
 
 .topbar-left {
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: .7px;
 }
@@ -210,7 +248,7 @@ a {
 .topbar-description {
     margin-top: 2px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* ----------------------------- TOPBAR RIGHT --------------------------*/
@@ -235,7 +273,7 @@ a {
 
 .search-box i {
     color: #9ca7b0;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .search-box input {
@@ -243,7 +281,7 @@ a {
     border: none;
     outline: none;
     background: transparent;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* --------------------------- PAGE ---------------------- */
@@ -263,7 +301,7 @@ a {
 
 .section-label {
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 1px;
 }
@@ -277,7 +315,7 @@ a {
 .page-header p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 /* --------------------------- BOTONES ------------------------------*/
@@ -292,7 +330,7 @@ a {
     border-radius: 7px;
     background: var(--primary);
     color: white;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: .2s ease;
@@ -310,7 +348,7 @@ a {
     border-radius: 7px;
     background: white;
     color: var(--text-light);
-    font-size: 11px;
+    font-size: 13px;
     cursor: pointer;
 }
 
@@ -374,7 +412,7 @@ a {
 
 .stat-card span {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .stat-card strong {
@@ -407,7 +445,7 @@ a {
     display: block;
     margin-bottom: 5px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -423,14 +461,14 @@ a {
 
 .filter-input i {
     color: #9ca7b0;
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .filter-input input {
     width: 100%;
     border: none;
     outline: none;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .filter-group select {
@@ -441,7 +479,7 @@ a {
     border-radius: 6px;
     background: white;
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
     outline: none;
 }
 
@@ -455,7 +493,7 @@ a {
     border-radius: 6px;
     background: white;
     color: var(--text-light);
-    font-size: 11px;
+    font-size: 13px;
     cursor: pointer;
 }
 
@@ -486,12 +524,12 @@ a {
 .table-header p {
     margin-top: 2px;
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .table-count {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* ---------------------------- TABLE --------------------------*/
@@ -526,7 +564,7 @@ td {
     padding: 11px 12px;
     border-bottom: 1px solid #edf0f2;
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 tbody tr {
@@ -548,7 +586,7 @@ tbody tr:hover {
 
 .client-email {
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 /* -------------------- ESTADOS --------------------------*/
@@ -560,7 +598,7 @@ tbody tr:hover {
     gap: 5px;
     padding: 4px 7px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -692,13 +730,13 @@ tbody tr:hover {
 
 .empty-state h3 {
     margin-top: 10px;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .empty-state p {
     margin-top: 4px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* ---------------------- FOOTER TABLA -------------------------*/
@@ -714,7 +752,7 @@ tbody tr:hover {
 
 .table-footer span {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .pagination {
@@ -799,7 +837,7 @@ tbody tr:hover {
 
 .modal-header span {
     color: var(--primary);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: .8px;
 }
@@ -848,7 +886,7 @@ tbody tr:hover {
 
 .form-group label {
     color: #68747d;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -861,7 +899,7 @@ tbody tr:hover {
     outline: none;
     background: white;
     color: var(--text);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .form-group input,
@@ -923,7 +961,7 @@ tbody tr:hover {
 .detail-item label {
     display: block;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
     text-transform: uppercase;
     font-weight: 600;
 }
@@ -932,7 +970,7 @@ tbody tr:hover {
     display: block;
     margin-top: 4px;
     color: var(--text);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 /* ------------------------- FOOTER ------------------------------*/
@@ -948,13 +986,13 @@ tbody tr:hover {
 
 .footer-left strong {
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .footer-left p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .footer-right {
@@ -962,12 +1000,12 @@ tbody tr:hover {
 }
 
 .footer-right p {
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .footer-right small {
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 /* ---------------------------- RESPONSIVE ------------------------------- */

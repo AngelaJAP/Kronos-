@@ -1,5 +1,4 @@
 /* -------------------------- KRONOS EQUIPOS - PANEL ADMINISTRATIVO ----------*/
-
 /* ----------------------- VARIABLES -------------------------- */
 
 :root {
@@ -106,7 +105,7 @@ a {
 .logo-text span {
     margin-top: 5px;
     color: #aeb9c7;
-    font-size: 10px;
+    font-size: 13px;
 }
 
 /* ------------------------- MENÚ -------------------------------- */
@@ -128,7 +127,7 @@ a {
     gap: 13px;
     border-radius: 8px;
     color: #d4dce5;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     transition: .2s ease;
 }
@@ -164,7 +163,7 @@ a {
     gap: 13px;
     border-radius: 8px;
     color: #ff9b9b;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
 }
 
@@ -209,7 +208,7 @@ a {
 .topbar-left {
    margin-bottom: 3px;
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 1px;
 }
@@ -222,7 +221,7 @@ a {
 .topbar-description {
     margin-top: 2px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /*------------------------------ TOPBAR RIGHT ----------------------------------*/
@@ -252,7 +251,7 @@ a {
 
 .search-box i {
     color: #99a4ad;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .search-box input {
@@ -261,7 +260,7 @@ a {
     outline: none;
     background: transparent;
     color: var(--text);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .search-box input::placeholder {
@@ -286,7 +285,7 @@ a {
 
 .section-label {
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 1px;
 }
@@ -300,7 +299,7 @@ a {
 .page-heading p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 /* ------------------------------------ BOTONES ----------------------- */
@@ -315,7 +314,7 @@ a {
     border-radius: 7px;
     background: var(--primary);
     color: white;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: .2s ease;
@@ -333,7 +332,7 @@ a {
     border-radius: 7px;
     background: white;
     color: #66737d;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 500;
     cursor: pointer;
 }
@@ -414,7 +413,7 @@ a {
 
 .stat-information span {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
 }
 
@@ -458,7 +457,7 @@ a {
     align-items: center;
     gap: 7px;
     color: var(--primary);
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -470,7 +469,7 @@ a {
 
 .filter-group label {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .filter-group select {
@@ -482,7 +481,7 @@ a {
     outline: none;
     background: white;
     color: var(--text);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .filter-group select:focus {
@@ -495,7 +494,7 @@ a {
     gap: 6px;
     background: transparent;
     color: #7b8790;
-    font-size: 11px;
+    font-size: 13px;
     cursor: pointer;
 }
 
@@ -523,19 +522,19 @@ a {
 }
 
 .table-header h3 {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .table-header p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .table-count {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 /*--------------------------- TABLA -----------------------*/
@@ -558,7 +557,7 @@ a {
     padding: 10px 11px;
     text-align: left;
     color: #8b969e;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: .4px;
     border-bottom: 1px solid var(--border);
@@ -567,7 +566,7 @@ a {
 .equipment-table td {
     padding: 11px;
     color: #53616c;
-    font-size: 11px;
+    font-size: 13px;
     border-bottom: 1px solid #edf0f2;
     vertical-align: middle;
 }
@@ -601,7 +600,7 @@ a {
 }
 
 .equipment-icon i {
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .equipment-name-content {
@@ -618,7 +617,7 @@ a {
 
 .equipment-name-content span {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* ----------- CLIENTE ----------------------------*/
@@ -637,7 +636,7 @@ a {
 
 .client-cell span {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 
@@ -658,7 +657,7 @@ a {
     gap: 5px;
     padding: 4px 7px;
     border-radius: 12px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -768,7 +767,7 @@ a {
 
 .table-footer > span {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .pagination {
@@ -788,7 +787,7 @@ a {
     background: white;
     color: #73808a;
     cursor: pointer;
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .pagination button:hover:not(:disabled) {
@@ -810,7 +809,7 @@ a {
     border-radius: 5px;
     background: var(--primary);
     color: white;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 /* ----------------- ESTADO VACÍO ----------------- -----*/
@@ -837,14 +836,14 @@ a {
 }
 
 .empty-state h3 {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .empty-state p {
     margin-top: 4px;
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 /* ----------------------------------------------------------=========
@@ -864,14 +863,14 @@ a {
 
 .footer-left strong {
     color: var(--primary);
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: .7px;
 }
 
 .footer-left p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .footer-right {
@@ -880,12 +879,12 @@ a {
 
 .footer-right p {
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .footer-right small {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* ----------------------- MODAL -------------------------*/
@@ -931,7 +930,7 @@ a {
 
 .modal-label {
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 1px;
 }
@@ -945,7 +944,7 @@ a {
 .modal-header p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .modal-close {
@@ -985,7 +984,7 @@ a {
 
 .form-group label {
     color: #68747d;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -1003,7 +1002,7 @@ a {
     top: 50%;
     transform: translateY(-50%);
     color: #9aa5ad;
-    font-size: 11px;
+    font-size: 13px;
     pointer-events: none;
 }
 
@@ -1018,7 +1017,7 @@ a {
     outline: none;
     background: white;
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .input-wrapper input:focus,
@@ -1039,7 +1038,7 @@ a {
     border-radius: 7px;
     outline: none;
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .textarea-group textarea:focus {
@@ -1081,13 +1080,13 @@ a {
     display: block;
     margin-bottom: 4px;
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
     text-transform: uppercase;
 }
 
 .detail-item strong {
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 }
 

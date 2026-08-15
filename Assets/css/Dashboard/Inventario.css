@@ -67,7 +67,7 @@ body {
 }
 
 .logo span {
-    font-size: 12px;
+    font-size: 13px;
     color: #cbd5e1
 }
 
@@ -746,7 +746,7 @@ tbody tr:hover {
     align-items: center;
     padding: 5px 10px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -783,7 +783,7 @@ tbody tr:hover {
     display: block;
     margin-top: 3px;
     color: #64748b;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .stock-item > span {
@@ -799,7 +799,7 @@ tbody tr:hover {
     border-radius: 10px;
     background: #e2e8f0;
     color: #334155;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
 }
 
@@ -831,7 +831,7 @@ tbody tr:hover {
 .product-card p {
     margin-top: 4px;
     color: #64748b;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 /*------------------- FOOTER -------------------*/
@@ -865,7 +865,7 @@ footer p {
 
 footer small {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .footer-left {

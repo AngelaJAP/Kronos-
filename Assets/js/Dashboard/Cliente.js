@@ -17,9 +17,7 @@ document.getElementById("cerrarSesionCliente")?.addEventListener("click", (event
 });
 
 
-/* ----------------------------------------------------------=========
-   SISTEMA DE NOTIFICACIONES - KRONOS
-----------------------------------------------------------========= */
+/* ------------------ SISTEMA DE NOTIFICACIONES - KRONOS --------------------------------*/
 
 document.addEventListener("DOMContentLoaded", () => {
 

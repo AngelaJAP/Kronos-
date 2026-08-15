@@ -29,7 +29,6 @@
   --transicion: all 0.25s ease;
 }
 
-
 /*--------------- RESET ------------------ */
 
 * {
@@ -1385,7 +1384,7 @@ footer p:first-child,
 
 .footer-info small {
   color: #94a3b8;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 /*---------------- REPOSIVE - TABLET---------*/
@@ -1614,7 +1613,7 @@ footer p:first-child,
 
   .footer p,
   footer p {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 
@@ -1631,7 +1630,7 @@ footer p:first-child,
   }
 
   .nav a {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .nav-btn,
@@ -1911,6 +1910,6 @@ footer p:first-child,
 
   .footer p,
   footer p {
-    font-size: 11px;
+    font-size: 13px;
   }
 }

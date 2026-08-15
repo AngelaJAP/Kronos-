@@ -65,7 +65,7 @@ body {
 }
 
 .brand span {
-    font-size: 12px;
+    font-size: 13px;
     color: #cbd5e1
 }
 
@@ -137,7 +137,7 @@ body {
 }
 
 .eyebrow {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--blue);
     letter-spacing: .11em
@@ -184,7 +184,7 @@ body {
 }
 
 .topbar-user span {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted)
 }
 
@@ -208,7 +208,7 @@ body {
 }
 
 .hero-tag {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     color: #dbeafe
 }
@@ -309,7 +309,7 @@ body {
 }
 
 .stats p {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
     margin-top: 2px
 }
@@ -359,7 +359,7 @@ body {
 .orders-panel th {
     background: #f8fafc;
     color: var(--slate);
-    font-size: 12px;
+    font-size: 13px;
     text-align: left
 }
 
@@ -378,7 +378,7 @@ body {
 .priority {
     padding: 5px 9px;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     white-space: nowrap
 }
@@ -419,7 +419,7 @@ body {
     background: #fff;
     color: #334155;
     padding: 6px 9px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer
 }
@@ -471,13 +471,13 @@ body {
 }
 
 .repair-info span {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
     margin: 2px 0 7px
 }
 
 .repair-item>b {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--slate)
 }
 
@@ -526,12 +526,12 @@ body {
 }
 
 .parts-list small {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--muted)
 }
 
 .parts-list b {
-    font-size: 11px;
+    font-size: 13px;
     color: #15803d
 }
 
@@ -570,7 +570,7 @@ body {
 }
 
 .timeline p span {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
     margin-top: 2px
 }
@@ -606,7 +606,7 @@ footer p {
 
 footer small {
     color: #94a3b8;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .footer-left {

@@ -21,7 +21,6 @@
     --radius: 10px;
 }
 
-
 /* ----------------------- RESET ---------------------------------- */
 
 * {
@@ -104,7 +103,7 @@ a {
 .logo-text span {
     margin-top: 4px;
     color: #b9c4d0;
-    font-size: 9px;
+    font-size: 13px;
     font-weight: 500;
 }
 
@@ -127,7 +126,7 @@ a {
     gap: 13px;
     border-radius: 8px;
     color: #d2d9e1;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     transition: all .2s ease;
 }
@@ -160,7 +159,7 @@ a {
     gap: 13px;
     border-radius: 8px;
     color: #ffb1b1;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
 }
 
@@ -203,7 +202,7 @@ a {
 
 .topbar-left {
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: .8px;
 }
@@ -216,7 +215,7 @@ a {
 
 .topbar-description {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
     margin-top: 2px;
 }
 
@@ -248,7 +247,7 @@ a {
 
 .search-box i {
     color: #9aa3ab;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .search-box input {
@@ -257,7 +256,7 @@ a {
     outline: none;
     background: transparent;
     color: var(--text);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 /* --------------------- PÁGINA ----------------------------*/
@@ -328,7 +327,7 @@ a {
 
 .stat-info span {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .stat-info strong {
@@ -355,7 +354,7 @@ a {
 .inventory-toolbar p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .new-product-btn {
@@ -367,7 +366,7 @@ a {
     border-radius: 7px;
     background: var(--primary);
     color: white;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: .2s ease;
@@ -399,7 +398,7 @@ a {
 
 .filter-group label {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     text-transform: uppercase;
 }
@@ -413,7 +412,7 @@ a {
     outline: none;
     background: white;
     color: var(--text);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .clear-filter-btn {
@@ -427,7 +426,7 @@ a {
     color: #68747d;
     border: 1px solid #e0e5e9;
     cursor: pointer;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .clear-filter-btn:hover {
@@ -464,7 +463,7 @@ a {
     padding: 12px 13px;
     text-align: left;
     color: #89949e;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: .3px;
     border-bottom: 1px solid var(--border);
@@ -475,7 +474,7 @@ a {
     padding: 13px;
     border-bottom: 1px solid #edf0f2;
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
     vertical-align: middle;
 }
 
@@ -506,7 +505,7 @@ a {
 }
 
 .product-icon i {
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .product-name {
@@ -516,18 +515,18 @@ a {
 }
 
 .product-name strong {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .product-name span {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .code {
     color: #64717c;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .category-badge {
@@ -536,7 +535,7 @@ a {
     border-radius: 5px;
     background: var(--primary-light);
     color: var(--primary);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -558,7 +557,7 @@ a {
     gap: 5px;
     padding: 4px 7px;
     border-radius: 20px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -618,7 +617,7 @@ a {
 }
 
 .table-action i {
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .table-action.view:hover {
@@ -656,7 +655,7 @@ a {
 .empty-inventory p {
     margin-top: 4px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* ---------------------------- FOOTER TABLA ---------------------------- */
@@ -672,7 +671,7 @@ a {
 
 #inventoryCounter {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .pagination {
@@ -705,7 +704,7 @@ a {
     min-width: 27px;
     text-align: center;
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* ----------------------- MODAL -----------------------------*/
@@ -766,7 +765,7 @@ a {
 .modal-header p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .close-modal {
@@ -810,7 +809,7 @@ a {
 
 .form-group label {
     color: #64717c;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     text-transform: uppercase;
 }
@@ -833,7 +832,7 @@ a {
 
 .input-container i {
     color: #8d99a3;
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .input-container input,
@@ -844,7 +843,7 @@ a {
     outline: none;
     background: transparent;
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .form-group textarea {
@@ -855,7 +854,7 @@ a {
     border-radius: 7px;
     outline: none;
     color: var(--text);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .form-group textarea:focus {
@@ -879,7 +878,7 @@ a {
     min-height: 36px;
     padding: 0 14px;
     border-radius: 7px;
-    font-size: 9px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -917,13 +916,13 @@ a {
 
 .footer-left strong {
     color: var(--primary);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .footer-left p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .footer-right {
@@ -931,12 +930,12 @@ a {
 }
 
 .footer-right p {
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .footer-right small {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 /* ------------- SCROLLBAR ---------------------------*/

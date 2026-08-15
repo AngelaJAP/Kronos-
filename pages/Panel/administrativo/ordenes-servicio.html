@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="../../../Assets/css/Panel/Administrador.css/ordenes-servicio.css">
     <link rel="stylesheet" href="../../../Assets/css/componentes/notificacion.css">
+    <link rel="stylesheet" href="../../../Assets/css/componentes/panel-menu.css">
 </head>
 
 <body>
@@ -20,10 +21,7 @@
 
     <!-- -------------------------SIDEBAR ----------------- -->
 
-    <aside class="sidebar">
-
-        <!-- LOGO -->
-
+        <aside class="sidebar">
         <div class="logo-panel">
             <img src="../../../Assets/Imagenes/Logo.png" alt="Logo KRONOS">
             <div class="logo-text">
@@ -31,8 +29,6 @@
                 <span>Administración</span>
             </div>
         </div>
-
-        <!-- MENÚ -->
         <nav class="sidebar-menu">
             <a href="../../../pages/Dashboard/Administrador.html" class="menu-item"><i
                     class="fas fa-house"></i><span>Inicio</span></a>
@@ -40,7 +36,7 @@
                     class="fas fa-user"></i><span>Mi Perfil</span></a>
             <a href="../../../pages/Panel/administrativo/usuarios.html" class="menu-item"><i
                     class="fas fa-users"></i><span>Usuarios</span></a>
-            <a href="../../../pages/Panel/administrativo/equipos.html" class="menu-item"><i
+            <a href="../../../pages/Panel/administrativo/equipo.html" class="menu-item"><i
                     class="fas fa-laptop"></i><span>Equipos</span></a>
             <a href="../../../pages/Panel/administrativo/inventario.html" class="menu-item"><i
                     class="fas fa-boxes-stacked"></i><span>Inventario</span></a>
@@ -57,7 +53,6 @@
         <a href="../../Login.html" class="logout"><i class="fas fa-right-from-bracket"></i><span>Cerrar
                 sesión</span></a>
     </aside>
-
     <!-- ----------------------------CONTENIDO ------------------------------------->
 
     <main class="content">
@@ -91,7 +86,7 @@
 
                     <input type="text" id="globalSearch" placeholder="Buscar orden...">
 
-               </div>
+                </div>
 
                 <!-- NOTIFICACIONES -->
 
@@ -114,7 +109,7 @@
                                 </span>
                             </div>
                             <button id="markAllRead" class="mark-all-btn">
-                               Marcar todas como leídas
+                                Marcar todas como leídas
                             </button>
                         </div>
 
@@ -133,10 +128,10 @@
                         <div class="notification-section old-notifications-section">
                             <div class="notification-section-title">
                                 <span>
-                                   Viejas
+                                    Viejas
                                 </span>
                                 <span id="oldNotificationCount">
-                                   0
+                                    0
                                 </span>
                             </div>
                             <div id="oldNotifications"></div>
@@ -834,11 +829,8 @@
      JAVASCRIPT
 ----------------------------------------------------------========= -->
 
-    <script src="../../../Assets/js/Panel/administrador/ordenes-servicio.js">
-    </script>
-
-    <script src="../../../Assets/js/componente/notificacion.js">
-    </script>
+    <script src="../../../Assets/js/Panel/administrador/ordenes-servicio.js"></script>
+    <script src="../../../Assets/js/componente/notificacion.js"></script>
 
 
 </body>

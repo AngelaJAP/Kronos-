@@ -1,11 +1,5 @@
-/* ----------------------------------------------------------=========
-   KRONOS
-   USUARIOS - PANEL ADMINISTRATIVO
-----------------------------------------------------------========= */
-
-/* ----------------------------------------------------------=========
-   VARIABLES
-----------------------------------------------------------========= */
+/* ---------- KRONOS ---  USUARIOS - PANEL ADMINISTRATIVO ------------ */
+/* ---------------------- VARIABLES ---------------*/
 
 :root {
     --sidebar: #1f2a39;
@@ -120,7 +114,7 @@ a {
 .logo-text span {
     margin-top: 4px;
     color: #dce5ed;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 400;
 }
 
@@ -193,7 +187,7 @@ a {
 .logout i {
     width: 16px;
     text-align: center;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .logout:hover {
@@ -251,7 +245,7 @@ a {
 
 .section-label {
     color: #68747d;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: .5px;
 }
@@ -297,7 +291,7 @@ a {
 
 .search-box i {
     color: #9aa5af;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .search-box input {
@@ -305,7 +299,7 @@ a {
     border: none;
     outline: none;
     background: transparent;
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text);
 }
 
@@ -332,7 +326,7 @@ a {
     border-radius: 50%;
     background: var(--primary-light);
     color: var(--primary);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -343,14 +337,14 @@ a {
 
 .top-user strong {
     color: var(--text);
-    font-size: 9px;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .top-user span {
     margin-top: 1px;
     color: var(--text-muted);
-    font-size: 9px;
+    font-size: 13px;
 }
 
 /* ----------------------------------------------------------=========
@@ -382,7 +376,7 @@ a {
 .page-heading p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* ----------------------------------------------------------=========
@@ -399,7 +393,7 @@ a {
     background: var(--primary);
     color: white;
     border-radius: 7px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: .2s ease;
@@ -411,7 +405,7 @@ a {
 }
 
 .btn-primary i {
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* ----------------------------------------------------------=========
@@ -476,7 +470,7 @@ a {
 
 .stat-info span {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .stat-info strong {
@@ -508,7 +502,7 @@ a {
 
 .filter-group label {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 500;
 }
 
@@ -521,7 +515,7 @@ a {
     outline: none;
     background: white;
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .filter-group select:focus {
@@ -539,7 +533,7 @@ a {
     border: 1px solid #dce3e8;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .clear-filter:hover {
@@ -570,19 +564,19 @@ a {
 
 .table-header h3 {
     color: var(--text);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .table-header p {
     margin-top: 2px;
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .user-counter {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* ----------------------------------------------------------=========
@@ -609,7 +603,7 @@ a {
     padding: 10px 12px;
     color: #7a8791;
     border-bottom: 1px solid var(--border);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .3px;
@@ -620,7 +614,7 @@ a {
     padding: 11px 12px;
     border-bottom: 1px solid #edf0f2;
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .users-table tbody tr {
@@ -655,7 +649,7 @@ a {
     border-radius: 50%;
     background: var(--primary-light);
     color: var(--primary);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -667,13 +661,13 @@ a {
 
 .user-data strong {
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .user-data span {
     color:rgba(15, 25, 35, .55);
-    font-size: 9px;
+    font-size: 13px;
 }
 
 /* ----------------------------------------------------------=========
@@ -686,7 +680,7 @@ a {
     border-radius: 5px;
     background: var(--primary-light);
     color: var(--primary);
-    font-size: 9px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -700,7 +694,7 @@ a {
     gap: 5px;
     padding: 4px 7px;
     border-radius: 20px;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -747,7 +741,7 @@ a {
     justify-content: center;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 10px;
+    font-size: 13px;
     transition: .2s ease;
 }
 
@@ -787,13 +781,13 @@ a {
 .empty-state h3 {
     margin-top: 10px;
     color: var(--text);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .empty-state p {
     margin-top: 4px;
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 /* ----------------------------------------------------------=========
@@ -843,7 +837,7 @@ a {
 .modal-header p {
     margin-top: 3px;
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .modal-close {
@@ -886,7 +880,7 @@ a {
 
 .form-field label {
     color: #64717c;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -910,7 +904,7 @@ a {
 .input-wrapper i {
     width: 13px;
     color: #8c98a2;
-    font-size: 10px;
+    font-size: 13px;
     text-align: center;
 }
 
@@ -922,7 +916,7 @@ a {
     outline: none;
     background: transparent;
     color: var(--text);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .input-wrapper input::placeholder {
@@ -949,7 +943,7 @@ a {
     border: 1px solid #dce3e8;
     border-radius: 7px;
     color: #68747d;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     cursor: pointer;
 }
@@ -1009,12 +1003,12 @@ a {
 
 .toast strong {
     color: var(--text);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .toast span {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .toast button {
