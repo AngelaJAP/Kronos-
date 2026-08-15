@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Configuración | KRONOS</title>
+    <link rel="icon" href="../../../Assets/Imagenes/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../../../Assets/css/Panel/Administrador.css/configuracion.css">
+    <link rel="stylesheet" href="../../../Assets/css/componentes/notificacion.css">
+</head>
+
+<body>
+
+    <!-- ------------------ SIDEBAR -------------------------- -->
+
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+
+        <div class="logo-panel">
+
+            <img src="../../../Assets/Imagenes/Logo.png" alt="Logo KRONOS">
+            <div class="logo-text">
+                <h2>KRONOS</h2>
+                <span>Administración</span>
+            </div>
+        </div>
+        <!-- MENÚ -->
+
+        <nav class="sidebar-menu">
+            <a href="../../../pages/Dashboard/Administrador.html"><i class="fas fa-house"></i><span>Inicio</span></a>
+            <a href="../../../pages/Panel/administrativo/Perfil.html"><i class="fas fa-user"></i><span>Mi Perfil</span></a>
+            <a href="../../../pages/Panel/administrativo/usuarios.html"><i class="fas fa-users"></i><span>Usuarios</span></a>
+            <a href="../../../pages/Panel/administrativo/equipo.html"><i class="fas fa-laptop"></i><span>Equipos</span></a>
+            <a href="../../../pages/Panel/administrativo/inventario.html"><i class="fas fa-boxes-stacked"></i><span>Inventario</span></a> 
+            <a href="../../../pages/Panel/administrativo/ordenes-servicio.html"><i class="fas fa-file-lines"></i><span>Órdenes de Servicio</span></a>
+            <a href="../../../pages/Panel/administrativo/reportes.html"><i class="fas fa-chart-column"></i><span>Reportes</span></a>
+            <a href="../../../pages/Panel/administrativo/configuracion.html" class="active"><i class="fas fa-gear"></i><span>Configuración</span></a>
+        </nav>
+
+        <a href="../../Login.html" class="logout"><i class="fas fa-right-from-bracket"></i>
+            <span>Cerrar sesión</span>
+        </a>
+    </aside>
+    <!-- ---------------- CONTENIDO ----------------------------->
+
+    <main class="content">
+        <!-- ---------------- TOPBAR ----------------------------->
+
+        <header class="topbar">
+            <div class="topbar-title">
+                <p class="topbar-left">
+                    PANEL <span id="topbarRole">ADMINISTRATIVO</span>
+                </p>
+                <h1>
+                    Configuración
+                </h1>
+            </div>
+            <div class="topbar-right">
+                <!-- BUSCADOR -->
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Buscar usuarios, equipos...">
+                </div>
+
+                <!-- NOTIFICACIONES -->
+
+                <div class="notification-container">
+                    <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- PANEL -->
+
+                    <div class="notification-panel" id="notificationPanel">
+                        <div class="notification-panel-header">
+                            <div>
+                                <h3>
+                                    Notificaciones
+                                </h3>
+                                <span id="notificationSubtitle">
+                                    0 nuevas
+                                </span>
+                            </div>
+                            <button id="markAllRead" class="mark-all-btn">
+                                Marcar todas como leídas
+                            </button>
+                        </div>
+
+                        <!-- NUEVAS -->
+
+                        <div class="notification-section">
+                            <div class="notification-section-title">
+                                <span>
+                                    Nuevas
+                                </span>
+                                <span id="newNotificationCount">
+                                    0
+                                </span>
+                            </div>
+                            <div id="newNotifications">
+                            </div>
+                        </div>
+
+                        <!-- VIEJAS -->
+
+                        <div class="notification-section old-notifications-section">
+                            <div class="notification-section-title">
+                                <span>
+                                    Viejas
+                                </span>
+                                <span id="oldNotificationCount">
+                                    0
+                                </span>
+                            </div>
+
+                            <div id="oldNotifications">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ---------------- CONFIGURACIÓN ----------------------------->
+
+
+        <section class="settings-page">
+
+            <!-- ENCABEZADO -->
+
+            <div class="page-header">
+                <div>
+                    <span class="page-label">
+                        ADMINISTRACIÓN DEL SISTEMA
+                    </span>
+                    <h2>
+                        Configuración
+                    </h2>
+                    <p>
+                        Personaliza y administra las opciones generales
+                        de KRONOS.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ----------------  CONTENIDO ----------------------------->
+
+            <div class="settings-layout">
+
+                <!-- ----------------  MENÚ CONFIGURACIÓN ----------------------------->
+
+                <div class="settings-menu">
+                    <button class="settings-menu-item active" data-section="general">
+                        <div class="settings-menu-icon">
+                            <i class="fas fa-sliders"></i>
+                        </div>
+                        <div>
+                            <strong>
+                                General
+                            </strong>
+                            <span>
+                                Configuración general
+                            </span>
+                        </div>
+                    </button>
+
+                    <button class="settings-menu-item" data-section="apariencia">
+                        <div class="settings-menu-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div>
+                            <strong>
+                                Apariencia
+                            </strong>
+                            <span>
+                                Personaliza el sistema
+                            </span>
+                        </div>
+                    </button>
+
+                    <button class="settings-menu-item" data-section="notificaciones">
+                        <div class="settings-menu-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div>
+                            <strong>
+                                Notificaciones
+                            </strong>
+                            <span>
+                                Alertas del sistema
+                            </span>
+                        </div>
+                    </button>
+
+                    <button class="settings-menu-item" data-section="seguridad">
+                        <div class="settings-menu-icon">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <strong>
+                                Seguridad
+                            </strong>
+
+                            <span>
+                                Protección de la cuenta
+                            </span>
+                        </div>
+                    </button>
+
+                    <button class="settings-menu-item" data-section="sistema">
+                        <div class="settings-menu-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div>
+                            <strong>
+                                Sistema
+                            </strong>
+                            <span>
+                                Información del sistema
+                            </span>
+                        </div>
+                    </button>
+                </div>
+
+                <!------------------ PANEL DE CONFIGURACIÓN --------------->
+
+                <div class="settings-content">
+
+                    <!------------------- GENERAL ------------->
+
+                    <div class="settings-section active" id="general">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-sliders"></i>
+                            </div>
+                            <div>
+                                <h3>
+                                    Configuración general
+                                </h3>
+                                <p>
+                                    Administra las opciones principales
+                                    del sistema.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>
+                                    Nombre del sistema
+                                </label>
+                                <input type="text" id="systemName" value="KRONOS">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    Nombre de la empresa
+                                </label>
+                                <input type="text" id="companyName" placeholder="Nombre de la empresa">
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>
+                                    Correo administrativo
+                                </label>
+                                <input type="email" id="adminEmail" placeholder="correo@empresa.com">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    Teléfono
+                                </label>
+                                <input type="text" id="companyPhone" placeholder="300 000 0000">
+                            </div>
+
+                            <div class="form-group full">
+                                <label>
+                                    Descripción
+                                </label>
+                                <textarea id="systemDescription" rows="4"
+                                    placeholder="Descripción del sistema..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- --------------- APARIENCIA ----------------------------->
+
+                    <div class="settings-section" id="apariencia">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div>
+                                <h3>
+                                    Apariencia
+                                </h3>
+                                <p>
+                                    Personaliza la apariencia de KRONOS.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="option-list">
+                            <div class="option-item">
+                                <div class="option-info">
+                                    <strong>
+                                        Tema del sistema
+                                    </strong>
+                                    <span>
+                                        Selecciona el tema visual.
+                                    </span>
+                                </div>
+
+                                <select id="themeSelect">
+                                    <option value="light">
+                                        Claro
+                                    </option>
+                                    <option value="dark">
+                                        Oscuro
+                                    </option>
+
+                                    <option value="system">
+                                        Automático
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="option-item">
+
+                                <div class="option-info">
+
+                                    <strong>
+                                        Animaciones
+                                    </strong>
+
+                                    <span>
+                                        Mostrar animaciones de la interfaz.
+                                    </span>
+
+                                </div>
+
+
+                                <label class="switch">
+
+                                    <input type="checkbox" id="animationsToggle" checked>
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- -----------------------------=================
+                         NOTIFICACIONES
+                    -----------------------------================== -->
+
+                    <div class="settings-section" id="notificaciones">
+
+
+                        <div class="section-header">
+
+                            <div class="section-icon">
+
+                                <i class="fas fa-bell"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Notificaciones
+                                </h3>
+
+                                <p>
+                                    Configura las alertas del sistema.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="option-list">
+
+
+                            <div class="option-item">
+
+                                <div class="option-info">
+
+                                    <strong>
+                                        Notificaciones generales
+                                    </strong>
+
+                                    <span>
+                                        Recibir notificaciones del sistema.
+                                    </span>
+
+                                </div>
+
+                                <label class="switch">
+
+                                    <input type="checkbox" id="notificationsToggle" checked>
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="option-item">
+
+                                <div class="option-info">
+
+                                    <strong>
+                                        Alertas de inventario
+                                    </strong>
+
+                                    <span>
+                                        Avisar cuando un producto alcance
+                                        el stock mínimo.
+                                    </span>
+
+                                </div>
+
+                                <label class="switch">
+
+                                    <input type="checkbox" id="inventoryToggle" checked>
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="option-item">
+
+                                <div class="option-info">
+
+                                    <strong>
+                                        Alertas de servicios
+                                    </strong>
+
+                                    <span>
+                                        Recibir avisos sobre órdenes
+                                        de servicio.
+                                    </span>
+
+                                </div>
+
+                                <label class="switch">
+
+                                    <input type="checkbox" id="servicesToggle" checked>
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- -----------------------------=================
+                         SEGURIDAD
+                    -----------------------------================== -->
+
+                    <div class="settings-section" id="seguridad">
+
+
+                        <div class="section-header">
+
+                            <div class="section-icon">
+
+                                <i class="fas fa-shield-halved"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Seguridad
+                                </h3>
+
+                                <p>
+                                    Configura las opciones de seguridad.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="option-list">
+
+
+                            <div class="option-item">
+
+                                <div class="option-info">
+
+                                    <strong>
+                                        Verificación de sesión
+                                    </strong>
+
+                                    <span>
+                                        Mantener protegida la sesión
+                                        administrativa.
+                                    </span>
+
+                                </div>
+
+                                <label class="switch">
+
+                                    <input type="checkbox" id="sessionSecurity" checked>
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="option-item clickable">
+
+                                <div class="option-info">
+
+                                    <strong>
+                                        Cambiar contraseña
+                                    </strong>
+
+                                    <span>
+                                        Actualiza la contraseña
+                                        administrativa.
+                                    </span>
+
+                                </div>
+
+                                <i class="fas fa-chevron-right"></i>
+
+                            </div>
+
+
+                            <div class="option-item clickable">
+
+                                <div class="option-info">
+
+                                    <strong>
+                                        Historial de accesos
+                                    </strong>
+
+                                    <span>
+                                        Consulta los últimos accesos
+                                        realizados.
+                                    </span>
+
+                                </div>
+
+                                <i class="fas fa-chevron-right"></i>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- -----------------------------=================
+                         SISTEMA
+                    -----------------------------================== -->
+
+                    <div class="settings-section" id="sistema">
+
+
+                        <div class="section-header">
+
+                            <div class="section-icon">
+
+                                <i class="fas fa-server"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Información del sistema
+                                </h3>
+
+                                <p>
+                                    Información técnica de KRONOS.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="system-info">
+
+
+                            <div class="system-item">
+
+                                <span>
+                                    Sistema
+                                </span>
+
+                                <strong>
+                                    KRONOS
+                                </strong>
+
+                            </div>
+
+
+                            <div class="system-item">
+
+                                <span>
+                                    Versión
+                                </span>
+
+                                <strong>
+                                    1.0.0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="system-item">
+                                <span>
+                                    Entorno
+                                </span>
+
+                                <strong>
+                                    Producción
+                                </strong>
+                            </div>
+
+                            <div class="system-item">
+                                <span>
+                                    Estado
+                                </span>
+                                <strong class="system-online">
+                                    <span></span>
+                                    Operativo
+                                </strong>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- BOTONES -->
+
+                    <div class="settings-actions">
+                        <button class="reset-btn" id="resetSettings">
+                            <i class="fas fa-rotate-left"></i>
+                            Restablecer
+                        </button>
+
+                        <button class="save-btn" id="saveSettings">
+                            <i class="fas fa-floppy-disk"></i>
+                            Guardar cambios
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ----------------------------------------------------------=
+             FOOTER
+        ----------------------------------------------------------== -->
+
+        <footer class="footer">
+            <div class="footer-left">
+                <strong>
+                    KRONOS
+                </strong>
+                <p>
+                    Sistema de Gestión de Servicios Técnicos e Inventario.
+                </p>
+            </div>
+            <div class="footer-right">
+                <p>
+                    © 2026 KRONOS
+                </p>
+                <small>
+                    Todos los derechos reservados.
+                </small>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ----------------------------------------------------------=====
+         JAVASCRIPT
+    ----------------------------------------------------------====== -->
+
+    <script src="../../../Assets/js/Panel/administrador/configuracion.js"></script>
+    <script src="../../../Assets/js/componente/notificacion.js"></script>
+</body>
+
+</html>

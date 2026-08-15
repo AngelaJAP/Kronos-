@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reportes | KRONOS</title>
+
+    <link rel="icon" href="../../../Assets/Imagenes/Logo.png">
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="../../../Assets/css/Panel/Administrador.css/reportes.css">
+
+    <link
+        rel="stylesheet"
+        href="../../../Assets/css/componentes/notificacion.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ----------------------------------------------------------=====
+         SIDEBAR
+    ----------------------------------------------------------====== -->
+
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+
+        <div class="logo-panel">
+
+            <img
+                src="../../../Assets/Imagenes/Logo.png"
+                alt="Logo KRONOS">
+
+            <div class="logo-text">
+
+                <h2>KRONOS</h2>
+
+                <span>Administración</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENÚ -->
+
+        <nav class="sidebar-menu">
+
+            <a
+                href="../../../pages/Dashboard/Administrador.html"
+                class="menu-item">
+
+                <i class="fas fa-house"></i>
+
+                <span>Inicio</span>
+
+            </a>
+
+
+            <a
+                href="../../../pages/Panel/administrativo/Perfil.html"
+                class="menu-item">
+
+                <i class="fas fa-user"></i>
+
+                <span>Mi Perfil</span>
+
+            </a>
+
+
+            <a
+                href="../../../pages/Panel/administrativo/usuarios.html"
+                class="menu-item">
+
+                <i class="fas fa-users"></i>
+
+                <span>Usuarios</span>
+
+            </a>
+
+
+            <a
+                href="../../../pages/Panel/administrativo/equipos.html"
+                class="menu-item">
+
+                <i class="fas fa-laptop"></i>
+
+                <span>Equipos</span>
+
+            </a>
+
+
+            <a
+                href="../../../pages/Panel/administrativo/inventario.html"
+                class="menu-item">
+
+                <i class="fas fa-boxes-stacked"></i>
+
+                <span>Inventario</span>
+
+            </a>
+
+
+            <a
+                href="../../../pages/Panel/administrativo/ordenes.html"
+                class="menu-item">
+
+                <i class="fas fa-file-lines"></i>
+
+                <span>Órdenes de Servicio</span>
+
+            </a>
+
+
+            <a
+                href="../../../pages/Panel/administrativo/reportes.html"
+                class="menu-item active">
+
+                <i class="fas fa-chart-column"></i>
+
+                <span>Reportes</span>
+
+            </a>
+
+
+            <a
+                href="../../../pages/Panel/administrativo/configuracion.html"
+                class="menu-item">
+
+                <i class="fas fa-gear"></i>
+
+                <span>Configuración</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- CERRAR SESIÓN -->
+
+        <a
+            href="../../Login.html"
+            class="logout">
+
+            <i class="fas fa-right-from-bracket"></i>
+
+            <span>Cerrar sesión</span>
+
+        </a>
+
+    </aside>
+
+
+
+    <!-- ----------------------------------------------------------=====
+         CONTENIDO
+    ----------------------------------------------------------====== -->
+
+    <main class="content">
+
+
+        <!-- ----------------------------------------------------------=
+             TOPBAR
+        ----------------------------------------------------------== -->
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <p class="topbar-left">
+                    GESTIÓN DEL SISTEMA
+                </p>
+
+                <h1>
+                    Reportes
+                </h1>
+
+                <span class="page-description">
+                    Consulta y analiza la información registrada en KRONOS.
+                </span>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <!-- BUSCADOR -->
+
+                <div class="search-box">
+
+                    <i class="fas fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="globalSearch"
+                        placeholder="Buscar...">
+
+                </div>
+
+
+                <!-- NOTIFICACIONES -->
+
+                <div class="notification-container">
+
+                    <button
+                        class="notification-btn"
+                        id="notificationBtn"
+                        aria-label="Notificaciones">
+
+                        <i class="fas fa-bell"></i>
+
+                        <span
+                            class="notification-count"
+                            id="notificationCount">
+
+                            0
+
+                        </span>
+
+                    </button>
+
+
+                    <div
+                        class="notification-panel"
+                        id="notificationPanel">
+
+
+                        <div class="notification-panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Notificaciones
+                                </h3>
+
+                                <span id="notificationSubtitle">
+                                    0 nuevas
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                id="markAllRead"
+                                class="mark-all-btn">
+
+                                Marcar todas como leídas
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="notification-section">
+
+                            <div class="notification-section-title">
+
+                                <span>
+                                    Nuevas
+                                </span>
+
+                                <span id="newNotificationCount">
+                                    0
+                                </span>
+
+                            </div>
+
+                            <div id="newNotifications"></div>
+
+                        </div>
+
+
+                        <div class="notification-section old-notifications-section">
+
+                            <div class="notification-section-title">
+
+                                <span>
+                                    Viejas
+                                </span>
+
+                                <span id="oldNotificationCount">
+                                    0
+                                </span>
+
+                            </div>
+
+                            <div id="oldNotifications"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ----------------------------------------------------------=
+             CONTENIDO REPORTES
+        ----------------------------------------------------------== -->
+
+        <section class="reports-page">
+
+
+            <!-- ----------------------------------------------------------=
+                 TARJETAS RESUMEN
+            ----------------------------------------------------------== -->
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon blue">
+
+                        <i class="fas fa-file-lines"></i>
+
+                    </div>
+
+                    <div class="summary-info">
+
+                        <span>
+                            Reportes generados
+                        </span>
+
+                        <strong id="totalReports">
+                            24
+                        </strong>
+
+                        <small>
+                            Este mes
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon green">
+
+                        <i class="fas fa-screwdriver-wrench"></i>
+
+                    </div>
+
+                    <div class="summary-info">
+
+                        <span>
+                            Servicios realizados
+                        </span>
+
+                        <strong id="totalServices">
+                            86
+                        </strong>
+
+                        <small>
+                            Este mes
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon orange">
+
+                        <i class="fas fa-boxes-stacked"></i>
+
+                    </div>
+
+                    <div class="summary-info">
+
+                        <span>
+                            Productos registrados
+                        </span>
+
+                        <strong id="totalProducts">
+                            148
+                        </strong>
+
+                        <small>
+                            Inventario actual
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon purple">
+
+                        <i class="fas fa-users"></i>
+
+                    </div>
+
+                    <div class="summary-info">
+
+                        <span>
+                            Usuarios activos
+                        </span>
+
+                        <strong id="totalUsers">
+                            18
+                        </strong>
+
+                        <small>
+                            Sistema
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ----------------------------------------------------------=
+                 FILTROS
+            ----------------------------------------------------------== -->
+
+            <div class="report-card filter-card">
+
+
+                <div class="card-header">
+
+                    <div class="card-title">
+
+                        <div class="card-icon">
+
+                            <i class="fas fa-filter"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Generar reporte
+                            </h2>
+
+                            <p>
+                                Selecciona los criterios para consultar la información.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filter-content">
+
+
+                    <div class="filter-field">
+
+                        <label for="reportType">
+                            Tipo de reporte
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fas fa-chart-pie"></i>
+
+                            <select id="reportType">
+
+                                <option value="general">
+                                    Reporte general
+                                </option>
+
+                                <option value="usuarios">
+                                    Usuarios
+                                </option>
+
+                                <option value="equipos">
+                                    Equipos
+                                </option>
+
+                                <option value="inventario">
+                                    Inventario
+                                </option>
+
+                                <option value="servicios">
+                                    Servicios
+                                </option>
+
+                                <option value="ordenes">
+                                    Órdenes de servicio
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="filter-field">
+
+                        <label for="startDate">
+                            Fecha inicial
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fas fa-calendar"></i>
+
+                            <input
+                                type="date"
+                                id="startDate">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="filter-field">
+
+                        <label for="endDate">
+                            Fecha final
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fas fa-calendar"></i>
+
+                            <input
+                                type="date"
+                                id="endDate">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="filter-field">
+
+                        <label for="reportStatus">
+                            Estado
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fas fa-circle-check"></i>
+
+                            <select id="reportStatus">
+
+                                <option value="todos">
+                                    Todos
+                                </option>
+
+                                <option value="activo">
+                                    Activo
+                                </option>
+
+                                <option value="pendiente">
+                                    Pendiente
+                                </option>
+
+                                <option value="completado">
+                                    Completado
+                                </option>
+
+                                <option value="cancelado">
+                                    Cancelado
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="filter-actions">
+
+                    <button
+                        type="button"
+                        class="clear-btn"
+                        id="clearFilters">
+
+                        <i class="fas fa-eraser"></i>
+
+                        Limpiar filtros
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="generate-btn"
+                        id="generateReport">
+
+                        <i class="fas fa-file-circle-plus"></i>
+
+                        Generar reporte
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ----------------------------------------------------------=
+                 GRÁFICOS
+            ----------------------------------------------------------== -->
+
+            <div class="charts-grid">
+
+
+                <!-- ÓRDENES -->
+
+                <div class="report-card chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h2>
+                                Órdenes de servicio
+                            </h2>
+
+                            <p>
+                                Estado actual de las órdenes registradas.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="chart-menu"
+                            title="Más opciones">
+
+                            <i class="fas fa-ellipsis"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="status-chart">
+
+
+                        <div class="status-row">
+
+                            <div class="status-label">
+
+                                <span class="status-dot received"></span>
+
+                                Recibidas
+
+                            </div>
+
+                            <strong>
+                                12
+                            </strong>
+
+                            <div class="progress">
+
+                                <span
+                                    style="width: 70%;">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="status-row">
+
+                            <div class="status-label">
+
+                                <span class="status-dot diagnosis"></span>
+
+                                En diagnóstico
+
+                            </div>
+
+                            <strong>
+                                8
+                            </strong>
+
+                            <div class="progress">
+
+                                <span
+                                    style="width: 50%;">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="status-row">
+
+                            <div class="status-label">
+
+                                <span class="status-dot repair"></span>
+
+                                En reparación
+
+                            </div>
+
+                            <strong>
+                                15
+                            </strong>
+
+                            <div class="progress">
+
+                                <span
+                                    style="width: 85%;">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="status-row">
+
+                            <div class="status-label">
+
+                                <span class="status-dot ready"></span>
+
+                                Listas para entregar
+
+                            </div>
+
+                            <strong>
+                                9
+                            </strong>
+
+                            <div class="progress">
+
+                                <span
+                                    style="width: 55%;">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="status-row">
+
+                            <div class="status-label">
+
+                                <span class="status-dot delivered"></span>
+
+                                Entregadas
+
+                            </div>
+
+                            <strong>
+                                21
+                            </strong>
+
+                            <div class="progress">
+
+                                <span
+                                    style="width: 100%;">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SERVICIOS -->
+
+                <div class="report-card chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h2>
+                                Servicios por mes
+                            </h2>
+
+                            <p>
+                                Cantidad de servicios realizados.
+                            </p>
+
+                        </div>
+
+                        <span class="chart-period">
+                            2026
+                        </span>
+
+                    </div>
+
+
+                    <div class="bar-chart">
+
+
+                        <div class="bar-item">
+
+                            <span>
+                                Ene
+                            </span>
+
+                            <div class="bar-container">
+
+                                <div
+                                    class="bar"
+                                    style="height: 45%;">
+
+                                    <small>
+                                        35
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="bar-item">
+
+                            <span>
+                                Feb
+                            </span>
+
+                            <div class="bar-container">
+
+                                <div
+                                    class="bar"
+                                    style="height: 55%;">
+
+                                    <small>
+                                        42
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="bar-item">
+
+                            <span>
+                                Mar
+                            </span>
+
+                            <div class="bar-container">
+
+                                <div
+                                    class="bar"
+                                    style="height: 65%;">
+
+                                    <small>
+                                        49
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="bar-item">
+
+                            <span>
+                                Abr
+                            </span>
+
+                            <div class="bar-container">
+
+                                <div
+                                    class="bar"
+                                    style="height: 50%;">
+
+                                    <small>
+                                        38
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="bar-item">
+
+                            <span>
+                                May
+                            </span>
+
+                            <div class="bar-container">
+
+                                <div
+                                    class="bar"
+                                    style="height: 78%;">
+
+                                    <small>
+                                        60
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="bar-item">
+
+                            <span>
+                                Jun
+                            </span>
+
+                            <div class="bar-container">
+
+                                <div
+                                    class="bar"
+                                    style="height: 88%;">
+
+                                    <small>
+                                        68
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="bar-item">
+
+                            <span>
+                                Jul
+                            </span>
+
+                            <div class="bar-container">
+
+                                <div
+                                    class="bar active"
+                                    style="height: 100%;">
+
+                                    <small>
+                                        86
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ----------------------------------------------------------=
+                 REPORTES RECIENTES
+            ----------------------------------------------------------== -->
+
+            <div class="report-card recent-card">
+
+
+                <div class="card-header">
+
+                    <div class="card-title">
+
+                        <div class="card-icon">
+
+                            <i class="fas fa-clock-rotate-left"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Reportes recientes
+                            </h2>
+
+                            <p>
+                                Historial de reportes generados en el sistema.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="view-all-btn"
+                        id="viewAllReports">
+
+                        Ver todos
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    REPORTE
+                                </th>
+
+                                <th>
+                                    TIPO
+                                </th>
+
+                                <th>
+                                    FECHA
+                                </th>
+
+                                <th>
+                                    GENERADO POR
+                                </th>
+
+                                <th>
+                                    FORMATO
+                                </th>
+
+                                <th>
+                                    ACCIONES
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="reportsTableBody">
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="report-name">
+
+                                        <div class="report-file-icon">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Reporte general
+                                            </strong>
+
+                                            <span>
+                                                REP-001
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+                                    General
+                                </td>
+
+
+                                <td>
+                                    12 Ago 2026
+                                </td>
+
+
+                                <td>
+                                    Administrador
+                                </td>
+
+
+                                <td>
+
+                                    <span class="format pdf">
+                                        PDF
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="table-actions">
+
+                                        <button
+                                            class="action-btn view"
+                                            title="Ver">
+
+                                            <i class="fas fa-eye"></i>
+
+                                        </button>
+
+
+                                        <button
+                                            class="action-btn download"
+                                            title="Descargar">
+
+                                            <i class="fas fa-download"></i>
+
+                                        </button>
+
+
+                                        <button
+                                            class="action-btn print"
+                                            title="Imprimir">
+
+                                            <i class="fas fa-print"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="report-name">
+
+                                        <div class="report-file-icon excel">
+                                            <i class="fas fa-file-excel"></i>
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Reporte de inventario
+                                            </strong>
+
+                                            <span>
+                                                REP-002
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+                                    Inventario
+                                </td>
+
+
+                                <td>
+                                    10 Ago 2026
+                                </td>
+
+
+                                <td>
+                                    Administrador
+                                </td>
+
+
+                                <td>
+
+                                    <span class="format excel">
+                                        Excel
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="table-actions">
+
+                                        <button class="action-btn view">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+
+                                        <button class="action-btn download">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+
+                                        <button class="action-btn print">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="report-name">
+
+                                        <div class="report-file-icon">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Reporte de servicios
+                                            </strong>
+
+                                            <span>
+                                                REP-003
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+                                    Servicios
+                                </td>
+
+
+                                <td>
+                                    08 Ago 2026
+                                </td>
+
+
+                                <td>
+                                    Administrador
+                                </td>
+
+
+                                <td>
+
+                                    <span class="format pdf">
+                                        PDF
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="table-actions">
+
+                                        <button class="action-btn view">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+
+                                        <button class="action-btn download">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+
+                                        <button class="action-btn print">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="table-footer">
+
+                    <span>
+                        Mostrando 3 reportes recientes
+                    </span>
+
+                    <div class="pagination">
+
+                        <button disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+
+                        <button class="active">
+                            1
+                        </button>
+
+                        <button>
+                            2
+                        </button>
+
+                        <button>
+                            3
+                        </button>
+
+                        <button>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+        </section>
+
+
+
+        <!-- ----------------------------------------------------------=
+             FOOTER
+        ----------------------------------------------------------== -->
+
+        <footer class="footer">
+
+            <div class="footer-left">
+
+                <strong>
+                    KRONOS
+                </strong>
+
+                <p>
+                    Sistema de Gestión de Servicios Técnicos e Inventario.
+                </p>
+
+            </div>
+
+
+            <div class="footer-right">
+
+                <p>
+                    © 2026 KRONOS
+                </p>
+
+                <small>
+                    Todos los derechos reservados.
+                </small>
+
+            </div>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- ----------------------------------------------------------=====
+         JAVASCRIPT
+    ----------------------------------------------------------====== -->
+
+    <script src="../../../Assets/js/Panel/administrador/reportes.js"></script>
+    <script src="../../../Assets/js/componente/notificacion.js"></script>
+
+
+</body>
+
+</html>

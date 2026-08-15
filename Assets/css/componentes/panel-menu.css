@@ -1,0 +1,185 @@
+/* Navegación lateral compartida por todos los paneles de KRONOS. */
+.sidebar {
+    width: 250px !important;
+    padding: 24px 16px !important;
+    background: #1f2937 !important;
+    box-shadow: 4px 0 18px rgba(15, 23, 42, .12) !important;
+}
+
+.sidebar .logo,
+.sidebar .logo-panel,
+.sidebar .brand {
+    min-height: 84px;
+    margin: 0 !important;
+    padding: 0 10px 24px !important;
+    border-bottom: 1px solid #374151 !important;
+}
+
+.sidebar .logo,
+.sidebar .logo-panel {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    text-align: left !important;
+}
+
+.sidebar .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar .logo img,
+.sidebar .logo-panel img,
+.sidebar .brand img {
+    width: 44px !important;
+    height: 44px;
+    margin: 0 !important;
+    object-fit: contain;
+}
+
+.sidebar .logo h2,
+.sidebar .logo-panel h2,
+.sidebar .brand strong {
+    margin: 0 !important;
+    font-size: 19px !important;
+    line-height: 1.15;
+}
+
+.sidebar .logo-panel span,
+.sidebar .brand span {
+    font-size: 13px !important;
+}
+
+.sidebar ul,
+.sidebar nav {
+    display: grid !important;
+    gap: 5px;
+    margin-top: 24px !important;
+    padding: 0 !important;
+}
+
+.sidebar li {
+    margin: 0 !important;
+}
+
+.sidebar li a,
+.sidebar nav a {
+    min-height: 44px;
+    display: flex !important;
+    align-items: center;
+    gap: 13px !important;
+    padding: 11px 13px !important;
+    border-radius: 10px !important;
+    color: #cbd5e1 !important;
+    font-size: 14px;
+    transform: none !important;
+}
+
+.sidebar li.active a,
+.sidebar nav a.active {
+    background: #e2e8f0 !important;
+    color: #1f2937 !important;
+    font-weight: 600;
+}
+
+.sidebar li a i,
+.sidebar nav a i {
+    width: 18px !important;
+    text-align: center;
+}
+
+.sidebar .logout {
+    margin-top: auto !important;
+    color: #fecaca !important;
+}
+
+.sidebar .logout:hover {
+    background: #7f1d1d !important;
+    color: #fff !important;
+}
+
+.content {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+    padding: clamp(18px, 2.2vw, 28px) !important;
+}
+
+/* Escala visual consistente para el contenido de todos los paneles. */
+.content .topbar {
+    min-height: auto;
+    margin-bottom: 24px;
+    padding: clamp(16px, 2vw, 24px);
+    border-radius: 16px;
+}
+
+.content .topbar h1,
+.content .topbar-left h1 {
+    font-size: clamp(22px, 2.1vw, 29px);
+}
+
+.content .welcome-panel,
+.content .hero {
+    margin-bottom: 24px;
+    border-radius: 16px;
+}
+
+.content .stats {
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.content .btn-primary,
+.content .btn-secondary,
+.content .primary-btn,
+.content .secondary-btn,
+.content .action-btn,
+.content .outline-btn {
+    min-height: 40px;
+    padding: 9px 15px;
+    font-size: 13px;
+}
+
+.content .panel,
+.content .registered-users,
+.content .dashboard-card,
+.content .chart-card,
+.content .profile-card,
+.content .system-summary,
+.content .activity-card,
+.content .notifications-card,
+.content .tasks-panel {
+    border-radius: 16px;
+}
+
+.content .section-title h2,
+.content .card-header h2,
+.content .heading h2 {
+    font-size: clamp(18px, 1.7vw, 22px);
+}
+
+@media (max-width: 992px) {
+    .sidebar { width: 82px !important; padding: 20px 10px !important; }
+    .sidebar .logo,
+    .sidebar .logo-panel,
+    .sidebar .brand { justify-content: center !important; padding: 0 0 22px !important; }
+    .sidebar .logo h2,
+    .sidebar .logo-panel h2,
+    .sidebar .logo-panel span,
+    .sidebar .brand div,
+    .sidebar li a span,
+    .sidebar nav a span { display: none !important; }
+    .sidebar li a,
+    .sidebar nav a { justify-content: center; padding: 12px !important; }
+    .content { margin-left: 82px !important; width: calc(100% - 82px) !important; }
+}
+
+@media (max-width: 576px) {
+    .sidebar { display: none !important; }
+    .content { margin-left: 0 !important; width: 100% !important; padding: 14px !important; }
+    .content .topbar { margin-bottom: 16px; }
+    .content .welcome-panel,
+    .content .hero { margin-bottom: 16px; }
+    .content .stats { gap: 12px; margin-bottom: 16px; }
+}

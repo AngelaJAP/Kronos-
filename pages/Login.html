@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | KRONOS</title>
+    <link rel="stylesheet" href="../Assets/css/Estilo.css">
+    <link rel="stylesheet" href="../Assets/css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="login-page">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+        <div class="logo-container">
+            <a href="../Index.html">
+                <img src="../Assets/Imagenes/logo.png" alt="Logo KRONOS" class="logo">
+            </a>
+        </div>
+        <nav class="nav"><a href="../Index.html" class="nav-btn">Inicio</a>
+            <a href="../pages/Servicio.html" class="nav-btn">Servicios</a>
+            <a href="../pages/Nosotros.html" class="nav-btn">Nosotros</a>
+            <a href="../pages/Contacto.html" class="nav-btn">Contacto</a>
+            <a href="../pages/Registrar.html" class="btn-outline">Registrarse</a>
+        </nav>
+    </header>
+
+    <!-- ================= LOGIN ================= -->
+
+    <main class="background-futuristic">
+        <section class="container-login">
+            <div class="login-card">
+
+                <!-- ================= LOGO DEL ROL ================= -->
+
+                <div class="login-logo">
+                    <img id="dynamicLogo" src="../Assets/Imagenes/Rol.png" alt="Logo del rol">
+                </div>
+                <h2>Iniciar Sesión</h2>
+
+                <!-- ================= FORMULARIO ================= -->
+
+                <form id="loginForm" class="login-form">
+
+                    <label for="role">Rol</label>
+                    <div class="role-select-container">
+                        <i id="roleIcon" class="fas fa-user-check"></i>
+                        <select id="role" name="role" required>
+                            <option value="" selected disabled>Seleccione un rol</option>
+                            <option value="Administrador" data-icon="fas fa-user-shield" data-color="#0d6efd"
+                                data-logo="../Assets/Imagenes/Administrador.png">
+                                Administrador
+                            </option>
+
+                            <option value="Tecnico" data-icon="fas fa-tools" data-color="#ffc107"
+                                data-logo="../Assets/Imagenes/Técnico.png">
+                                Técnico
+                            </option>
+
+                            <option value="AtencionCliente" data-icon="fas fa-headset" data-color="#28a745"
+                                data-logo="../Assets/Imagenes/Atencion al cliente.png">
+                                Atención al Cliente
+                            </option>
+
+                            <option value="Inventario" data-icon="fas fa-boxes-stacked" data-color="#17a2b8"
+                                data-logo="../Assets/Imagenes/Inventario.png">
+                                Inventario
+                            </option>
+
+                            <option value="Cliente" data-icon="fas fa-user" data-color="#6f42c1"
+                                data-logo="../Assets/Imagenes/Cliente.png">
+                                Cliente
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CORREO -->
+
+                    <label for="loginEmail">
+                        Correo Electrónico
+                    </label>
+
+                    <input type="email" id="loginEmail" name="loginEmail" placeholder="correo@ejemplo.com"
+                        autocomplete="email" required>
+
+
+                    <!-- CONTRASEÑA -->
+
+                    <label for="loginPassword">
+                        Contraseña
+                    </label>
+
+                    <input type="password" id="loginPassword" name="loginPassword" placeholder="********"
+                        autocomplete="current-password" required>
+
+
+                    <!-- BOTÓN -->
+
+                    <button type="submit" class="btn-primary">
+
+                        <i class="fas fa-right-to-bracket"></i>
+                        Iniciar Sesión
+
+                    </button>
+
+                </form>
+
+
+                <!-- ================= MENSAJE ÉXITO ================= -->
+
+                <div id="loginSuccess" class="success-message">
+
+                    <i class="fas fa-check-circle"></i>
+
+                    Inicio de sesión exitoso.
+
+                </div>
+
+
+                <!-- ================= MENSAJE ERROR ================= -->
+
+                <div id="loginError" class="error-message">
+
+                    <i class="fas fa-exclamation-circle"></i>
+
+                    Correo, contraseña o rol incorrecto.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 KRONOS - Sistema de Gestión de Servicios Técnicos e Inventario.
+        </p>
+
+        <p>
+            Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+
+    <script src="../Assets/js/scripts.js"></script>
+    <script src="../Assets/js/login.js"></script>
+
+</body>
+</html>
+

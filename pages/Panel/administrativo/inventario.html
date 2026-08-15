@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventario | KRONOS</title>
+
+    <link rel="icon" href="../../../Assets/Imagenes/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../../../Assets/css/componentes/notificacion.css">
+    <link rel="stylesheet" href="../../../Assets/css/Panel/Administrador.css/inventario.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-panel">
+            <img src="../../../Assets/Imagenes/Logo.png" alt="Logo KRONOS">
+            <div class="logo-text">
+                <h2>KRONOS</h2>
+                <span>Administración</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="../../../pages/Dashboard/Administrador.html" class="menu-item"><i
+                    class="fas fa-house"></i><span>Inicio</span></a>
+            <a href="../../../pages/Panel/administrativo/Perfil.html" class="menu-item"><i
+                    class="fas fa-user"></i><span>Mi Perfil</span></a>
+            <a href="../../../pages/Panel/administrativo/usuarios.html" class="menu-item"><i
+                    class="fas fa-users"></i><span>Usuarios</span></a>
+            <a href="../../../pages/Panel/administrativo/equipos.html" class="menu-item"><i
+                    class="fas fa-laptop"></i><span>Equipos</span></a>
+            <a href="../../../pages/Panel/administrativo/inventario.html" class="menu-item active"><i
+                    class="fas fa-boxes-stacked"></i><span>Inventario</span></a>
+            <a href="../../../pages/Panel/administrativo/ordenes-servicio.html" class="menu-item"><i
+                    class="fas fa-file-lines"></i><span>Órdenes de Servicio</span></a>
+            <a href="../../../pages/Panel/administrativo/reportes.html" class="menu-item"><i
+                    class="fas fa-chart-column"></i><span>Reportes</span></a>
+            <a href="../../../pages/Panel/administrativo/configuracion.html" class="menu-item"><i
+                    class="fas fa-gear"></i><span>Configuración</span></a>
+        </nav>
+
+        <!-- CERRAR SESIÓN -->
+
+        <a href="../../Login.html" class="logout"><i class="fas fa-right-from-bracket"></i><span>Cerrar
+                sesión</span></a>
+    </aside>
+
+    <main class="content">
+        <header class="topbar">
+            <div class="topbar-title">
+                <p class="topbar-left">
+                    GESTIÓN DEL SISTEMA
+                </p>
+                <h1>
+                    Inventario
+                </h1>
+                <span class="topbar-description">
+                    Administra los productos y recursos disponibles en KRONOS.
+                </span>
+            </div>
+
+            <div class="topbar-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInventory" placeholder="Buscar producto...">
+                </div>
+
+                <div class="notification-container">
+                    <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">
+                            0
+                        </span>
+                    </button>
+
+                    <div class="notification-panel" id="notificationPanel">
+                        <div class="notification-panel-header">
+                            <div>
+                                <h3>
+                                    Notificaciones
+                                </h3>
+                                <span id="notificationSubtitle">
+                                    0 nuevas
+                                </span>
+                            </div>
+
+                            <button id="markAllRead" class="mark-all-btn">
+                                Marcar todas como leídas
+                            </button>
+                        </div>
+
+                        <div class="notification-section">
+                            <div class="notification-section-title">
+                                <span>
+                                    Nuevas
+                                </span>
+                                <span id="newNotificationCount">
+                                    0
+                                </span>
+                            </div>
+
+                            <div id="newNotifications"></div>
+                        </div>
+
+                        <div class="notification-section old-notifications-section">
+                            <div class="notification-section-title">
+                                <span>
+                                    Viejas
+                                </span>
+                                <span id="oldNotificationCount">
+                                    0
+                                </span>
+                            </div>
+                            <div id="oldNotifications"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="inventory-page">
+            <div class="inventory-stats">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-boxes-stacked"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>
+                            Total productos
+                        </span>
+                        <strong id="totalProducts">
+                            0
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-circle-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>
+                            Disponibles
+                        </span>
+                        <strong id="availableProducts">
+                            0
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <i class="fas fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>
+                            Stock bajo
+                        </span>
+                        <strong id="lowStockProducts">
+                            0
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-circle-xmark"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>
+                            Agotados
+                        </span>
+                        <strong id="outOfStockProducts">
+                            0
+                        </strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="inventory-toolbar">
+                <div>
+                    <h2>
+                        Inventario registrado
+                    </h2>
+                    <p>
+                        Lista de productos y recursos registrados en el sistema.
+                    </p>
+                </div>
+
+                <button class="new-product-btn" id="newProductBtn">
+                    <i class="fas fa-plus"></i>
+                    Nuevo producto
+                </button>
+            </div>
+
+            <div class="inventory-filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">
+                        Categoría
+                    </label>
+                    <select id="categoryFilter">
+                        <option value="todos">
+                            Todas
+                        </option>
+                        <option value="repuestos">
+                            Repuestos
+                        </option>
+                        <option value="accesorios">
+                            Accesorios
+                        </option>
+                        <option value="componentes">
+                            Componentes
+                        </option>
+                        <option value="herramientas">
+                            Herramientas
+                        </option>
+                        <option value="otros">
+                            Otros
+                        </option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="stockFilter">
+                        Estado del stock
+                    </label>
+                    <select id="stockFilter">
+                        <option value="todos">
+                            Todos
+                        </option>
+                        <option value="disponible">
+                            Disponible
+                        </option>
+                        <option value="bajo">
+                            Stock bajo
+                        </option>
+                        <option value="agotado">
+                            Agotado
+                        </option>
+                    </select>
+                </div>
+
+                <button class="clear-filter-btn" id="clearFilters">
+                    <i class="fas fa-filter-circle-xmark"></i>
+                    Limpiar filtros
+                </button>
+            </div>
+
+            <div class="inventory-card">
+                <div class="table-container">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    PRODUCTO
+                                </th>
+                                <th>
+                                    CÓDIGO
+                                </th>
+                                <th>
+                                    CATEGORÍA
+                                </th>
+                                <th>
+                                    CANTIDAD
+                                </th>
+                                <th>
+                                    STOCK MÍNIMO
+                                </th>
+                                <th>
+                                    ESTADO
+                                </th>
+                                <th>
+                                    UBICACIÓN
+                                </th>
+                                <th>
+                                    ACCIONES
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventoryTableBody">
+                        </tbody>
+                    </table>
+                    <div class="empty-inventory" id="emptyInventory" style="display:none;">
+                        <i class="fas fa-box-open"></i>
+                        <h3>
+                            No hay productos
+                        </h3>
+                        <p>
+                            No se encontraron productos con los filtros seleccionados.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-footer">
+                    <span id="inventoryCounter">
+                        Mostrando 0 productos
+                    </span>
+                    <div class="pagination">
+                        <button id="previousPage" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span id="currentPage">
+                            1
+                        </span>
+                        <button id="nextPage" disabled>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <footer class="footer">
+            <div class="footer-left">
+                <strong>
+                    KRONOS
+                </strong>
+                <p>
+                    Sistema de Gestión de Servicios Técnicos e Inventario.
+                </p>
+            </div>
+
+            <div class="footer-right">
+                <p>
+                    © 2026 KRONOS
+                </p>
+                <small>
+                    Todos los derechos reservados.
+                </small>
+            </div>
+        </footer>
+    </main>
+
+    <div class="modal-overlay" id="productModal">
+        <div class="product-modal">
+            <div class="modal-header">
+                <div>
+                    <h2>
+                        Nuevo producto
+                    </h2>
+                    <p>
+                        Registra un nuevo elemento en el inventario.
+                    </p>
+                </div>
+
+                <button class="close-modal" id="closeProductModal">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="productForm">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="productName">
+                            Nombre del producto
+                        </label>
+                        <div class="input-container">
+                            <i class="fas fa-box"></i>
+                            <input type="text" id="productName" placeholder="Ej. Memoria RAM 8GB" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productCode">
+                            Código
+                        </label>
+                        <div class="input-container">
+                            <i class="fas fa-barcode"></i>
+                            <input type="text" id="productCode" placeholder="INV-0001" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productCategory">
+                            Categoría
+                        </label>
+                        <div class="input-container">
+                            <i class="fas fa-layer-group"></i>
+                            <select id="productCategory" required>
+                                <option value="">
+                                    Seleccione
+                                </option>
+                                <option value="repuestos">
+                                    Repuestos
+                                </option>
+                                <option value="accesorios">
+                                    Accesorios
+                                </option>
+                                <option value="componentes">
+                                    Componentes
+                                </option>
+                                <option value="herramientas">
+                                    Herramientas
+                                </option>
+                                <option value="otros">
+                                    Otros
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productQuantity">
+                            Cantidad
+                        </label>
+                        <div class="input-container">
+                            <i class="fas fa-cubes"></i>
+                            <input type="number" id="productQuantity" min="0" placeholder="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productMinimum">
+                            Stock mínimo
+                        </label>
+                        <div class="input-container">
+                            <i class="fas fa-triangle-exclamation"></i>
+                            <input type="number" id="productMinimum" min="0" placeholder="5" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productLocation">
+                            Ubicación
+                        </label>
+                        <div class="input-container">
+                            <i class="fas fa-location-dot"></i>
+                            <input type="text" id="productLocation" placeholder="Estante A1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="productDescription">
+                            Descripción
+                        </label>
+                        <textarea id="productDescription" placeholder="Descripción del producto..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="cancelProduct">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="save-product-btn">
+
+                        <i class="fas fa-floppy-disk"></i>
+
+                        Guardar producto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../../Assets/js/Panel/administrador/inventario.js"></script>
+    <script src="../../../Assets/js/componente/notificacion.js"></script>
+
+</body>
+
+</html>

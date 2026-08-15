@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Inventario | KRONOS</title>
+    <link rel="stylesheet" href="../../Assets/css/Dashboard/Inventario.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/notificacion.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/panel-menu.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="../../Assets/Imagenes/logo.png" alt="KRONOS">
+            <div>
+                <strong>KRONOS</strong>
+                <span>Inventario</span>
+            </div>
+        </div>
+        <nav>
+            <a class="active" href="Inventario.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+            <a href="../../pages/Dashboard/Perfil.html"><i class="fa-solid fa-user"></i><span>Mi Perfil</span></a>
+            <a href="#Productos.html"><i class="fa-solid fa-boxes-stacked"></i><span>Productos</span></a>
+            <a href="#Entradas.html"><i class="fa-solid fa-arrow-right-to-bracket"></i><span>Entradas</span></a>
+            <a href="#Salidas.html"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Salidas</span></a>
+            <a href="#Proveedores.html"><i class="fa-solid fa-truck"></i><span>Proveedores</span></a>
+            <a href="#Reportes.html"><i class="fa-solid fa-chart-column"></i><span>Reportes</span></a>
+            <a href="#Configuracion.html"><i class="fa-solid fa-gear"></i><span>Configuración</span></a>
+        </nav>
+        <a id="cerrarSesion" class="logout" href="../../pages/Login.html"><i
+                class="fa-solid fa-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+    </aside>
+
+    <main class="content">
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <h1>Panel de Inventario</h1>
+                <p id="fechaActual" class="date"></p>
+            </div>
+            <div class="notification-container">
+                <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" id="notificationCount">
+                        0
+                    </span>
+                </button>
+                <div class="notification-panel" id="notificationPanel">
+                    <div class="notification-panel-header">
+                        <div>
+                            <h3>Notificaciones</h3>
+                            <span id="notificationSubtitle">0 nuevas</span>
+                        </div>
+                        <button id="markAllRead" class="mark-all-btn">
+                            Marcar todas como leídas
+                        </button>
+                    </div>
+                    <div class="notification-section">
+                        <div class="notification-section-title">
+                            <span>Nuevas</span>
+                            <span id="newNotificationCount">0</span>
+                        </div>
+
+                        <div id="newNotifications"></div>
+                    </div>
+                    <div class="notification-section old-notifications-section">
+                        <div class="notification-section-title">
+                            <span>Viejas</span>
+                            <span id="oldNotificationCount">0</span>
+                        </div>
+                        <div id="oldNotifications">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-box">
+                <img data-role-avatar src="../../Assets/Imagenes/Avatar 1.png" alt="Usuario">
+                <div>
+                    <h4 id="inventarioNombre"> Encargado de Inventario</h4><small
+                        id="inventarioCorreo">inventario@kronos.com</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-panel">
+            <div class="welcome-left">
+                <h2 id="saludo">
+                    Bienvenido al módulo de Inventario
+                </h2>
+                <p>
+                    Administra el stock de productos, registra entradas,
+                    controla salidas y supervisa los movimientos del almacén
+                    desde un solo lugar.
+                </p>
+                <div class="welcome-buttons">
+                    <a href="Productos.html" class="btn-primary">
+                        <i class="fa-solid fa-box"></i>
+                        Productos
+                    </a>
+                    <a href="Entradas.html" class="btn-secondary">
+                        <i class="fa-solid fa-plus"></i>
+                        Nueva Entrada
+                    </a>
+                </div>
+            </div>
+            <div class="welcome-right">
+                <img src="../../Assets/Imagenes/inventario.png" alt="Inventario">
+            </div>
+        </section>
+        <section class="stats">
+            <div class="stat-card productos">
+                <div class="icon">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+                <div class="info">
+                    <h2>325</h2>
+                    <p>Productos Registrados</p>
+                </div>
+            </div>
+            <div class="stat-card stock">
+
+                <div class="icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="info">
+                    <h2>18</h2>
+                    <p>Stock Bajo</p>
+                </div>
+            </div>
+
+            <div class="stat-card entradas">
+                <div class="icon">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </div>
+                <div class="info">
+                    <h2>74</h2>
+                    <p>Entradas del Mes</p>
+                </div>
+            </div>
+            
+            <div class="stat-card salidas">
+                <div class="icon">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </div>
+                <div class="info">
+                    <h2>59</h2>
+                    <p>Salidas del Mes</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Movimientos Recientes</h2>
+                    <a href="Reportes.html">
+                        Ver todo
+                    </a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Movimiento</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Disco SSD Kingston</td>
+                            <td>
+                                <span class="entrada">
+                                    Entrada
+                                </span>
+                            </td>
+                            <td>03/08/2026</td>
+                        </tr>
+                        <tr>
+                            <td>Mouse Logitech</td>
+                            <td>
+                                <span class="salida">
+                                    Salida
+                                </span>
+                            </td>
+                            <td>03/08/2026</td>
+                        </tr>
+                        <tr>
+                            <td>Monitor LG</td>
+                            <td>
+                                <span class="entrada">
+                                    Entrada
+                                </span>
+                            </td>
+                            <td>02/08/2026</td>
+                        </tr>
+                        <tr>
+                            <td>Memoria RAM</td>
+                            <td>
+                                <span class="salida">
+                                    Salida
+                                </span>
+                            </td>
+                            <td>02/08/2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <div class="right-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Stock Bajo</h2>
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    </div>
+
+                    <div class="stock-list">
+
+                        <div class="stock-item">
+                            <div>
+                                <h4>Mouse Logitech G203</h4>
+                                <small>Disponible: 4 unidades</small>
+                            </div>
+                            <span class="danger">Crítico</span>
+                        </div>
+                        <div class="stock-item">
+
+                            <div>
+                                <h4>Disco SSD Kingston 480GB</h4>
+                                <small>Disponible: 6 unidades</small>
+                            </div>
+
+                            <span class="warning">Bajo</span>
+                        </div>
+                        <div class="stock-item">
+                            <div>
+                                <h4>Fuente EVGA 600W</h4>
+                                <small>Disponible: 3 unidades</small>
+                            </div>
+                            <span class="danger">Crítico</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h2>Proveedores</h2>
+
+                        <i class="fa-solid fa-truck"></i>
+
+                    </div>
+
+                    <div class="provider-list">
+
+                        <div class="provider-item">
+
+                            <span class="provider-logo">HP</span>
+
+                            <div>
+
+                                <strong>HP Colombia</strong>
+
+                                <small>Equipos y Accesorios</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="provider-item">
+
+                            <span class="provider-logo">EP</span>
+
+                            <div>
+
+                                <strong>Epson</strong>
+
+                                <small>Impresoras</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="provider-item">
+
+                            <span class="provider-logo">K</span>
+
+                            <div>
+
+                                <strong>Kingston</strong>
+
+                                <small>Memorias y SSD</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <h2>Productos Más Utilizados</h2>
+
+                <a href="Productos.html">Ver catálogo</a>
+
+            </div>
+
+            <div class="products-grid">
+
+                <div class="product-card">
+
+                    <i class="fa-solid fa-memory"></i>
+
+                    <h4>Memoria RAM</h4>
+
+                    <p>145 movimientos</p>
+
+                </div>
+
+                <div class="product-card">
+
+                    <i class="fa-solid fa-hard-drive"></i>
+
+                    <h4>SSD Kingston</h4>
+
+                    <p>118 movimientos</p>
+
+                </div>
+
+                <div class="product-card">
+
+                    <i class="fa-solid fa-computer-mouse"></i>
+
+                    <h4>Mouse Logitech</h4>
+
+                    <p>102 movimientos</p>
+
+                </div>
+
+                <div class="product-card">
+
+                    <i class="fa-solid fa-desktop"></i>
+
+                    <h4>Monitor LG</h4>
+
+                    <p>97 movimientos</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <div class="footer-left">
+                <strong>KRONOS</strong>
+                <p>
+                    Sistema de Gestión de Servicios Técnicos e Inventario.
+                </p>
+            </div>
+
+            <div class="footer-right">
+                <p>© 2026 KRONOS</p>
+                <small>Todos los derechos reservados.</small>
+            </div>
+        </footer>
+
+    </main>
+    <script src="../../Assets/js/Dashboard/Inventario.js"></script>
+    <script src="../../Assets/js/avatar-rol.js"></script>
+    <script src="../../Assets/js/notificacion.js"></script>
+</body>
+
+</html>

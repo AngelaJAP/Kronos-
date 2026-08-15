@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Técnico | KRONOS</title>
+    <link rel="stylesheet" href="../../Assets/css/Dashboard/Tecnico.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/panel-menu.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/notificacion.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="../../Assets/Imagenes/Logo.png" alt="KRONOS">
+            <div><strong>KRONOS</strong><span>Técnico</span></div>
+        </div>
+        <nav>
+            <a class="active" href="Tecnico.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+            <a href="#ordenes.html"><i class="fa-solid fa-clipboard-list"></i><span>Órdenes asignadas</span></a>
+            <a href="#pendientes.html"><i class="fa-solid fa-screwdriver-wrench"></i><span>Reparaciones</span></a>
+            <a href="#historial"><i class="fa-solid fa-clock-rotate-left"></i><span>Historial</span></a>
+            <a href="#inventario"><i class="fa-solid fa-boxes-stacked"></i><span>Repuestos</span></a>
+            <a href="../../pages/Dashboard/Perfil.html"><i class="fa-solid fa-user"></i><span>Mi perfil</span></a>
+            <a href="#configuracion"><i class="fa-solid fa-gear"></i><span>Configuración</span></a>
+        </nav>
+        <a id="cerrarSesionTecnico" class="logout" href="../Login.html"><i
+                class="fa-solid fa-right-from-bracket"></i><span>Cerrar sesión</span></a>
+    </aside>
+
+
+
+    <main class="content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PANEL TÉCNICO</p>
+                <h1 id="saludoTecnico">Bienvenido</h1>
+                <p id="fechaTecnico" class="date"></p>
+            </div>
+
+            <div class="notification-container">
+                <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" id="notificationCount">
+                        0
+                    </span>
+                </button>
+                <div class="notification-panel" id="notificationPanel">
+                    <div class="notification-panel-header">
+                        <div>
+                            <h3>Notificaciones</h3>
+                            <span id="notificationSubtitle">0 nuevas</span>
+                        </div>
+                        <button id="markAllRead" class="mark-all-btn">
+                            Marcar todas como leídas
+                        </button>
+                    </div>
+                    <div class="notification-section">
+                        <div class="notification-section-title">
+                            <span>Nuevas</span>
+                            <span id="newNotificationCount">0</span>
+                        </div>
+
+                        <div id="newNotifications"></div>
+                    </div>
+                    <div class="notification-section old-notifications-section">
+                        <div class="notification-section-title">
+                            <span>Viejas</span>
+                            <span id="oldNotificationCount">0</span>
+                        </div>
+                        <div id="oldNotifications">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="topbar-user" id="perfil">
+                <img data-role-avatar src="../../Assets/Imagenes/Avatar 2.png" alt="Perfil del técnico">
+                <div><strong id="tecnicoNombre">Técnico</strong><span id="tecnicoCorreo">tecnico@kronos.com</span></div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div>
+                <span class="hero-tag"><i class="fa-solid fa-wrench"></i> Jornada de trabajo</span>
+                <h2>Todo lo necesario para resolver tus servicios.</h2>
+                <p>Consulta las órdenes asignadas, actualiza diagnósticos y lleva el seguimiento de cada reparación.</p>
+                <div class="hero-actions"><a href="#ordenes" class="primary-btn">Ver órdenes <i
+                            class="fa-solid fa-arrow-right"></i></a><a href="#pendientes"
+                        class="secondary-btn">Actualizar reparación</a></div>
+            </div>
+            <img src="../../Assets/Imagenes/Diagnostico.png" alt="Técnico KRONOS">
+        </section>
+
+        <section class="stats" aria-label="Resumen de órdenes">
+            <article>
+                <span class="stat-icon slate">
+                    <i class="fa-solid fa-list-check"></i>
+                </span>
+                <div><strong>12</strong>
+                    <p>Órdenes asignadas</p>
+                </div>
+            </article>
+            <article><span class="stat-icon amber"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                <div><strong>5</strong>
+                    <p>En reparación</p>
+                </div>
+            </article>
+            <article><span class="stat-icon blue"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <div><strong>3</strong>
+                    <p>En diagnóstico</p>
+                </div>
+            </article>
+            <article><span class="stat-icon green"><i class="fa-solid fa-circle-check"></i></span>
+                <div><strong>8</strong>
+                    <p>Finalizadas este mes</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="ordenes" class="panel orders-panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Órdenes asignadas</h2>
+                    <p>Prioriza las solicitudes que requieren atención.</p>
+                </div><button type="button" class="text-btn">Ver todas</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Orden</th>
+                            <th>Equipo</th>
+                            <th>Cliente</th>
+                            <th>Estado</th>
+                            <th>Prioridad</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#OS-2048</td>
+                            <td>Portátil HP 15</td>
+                            <td>Laura Gómez</td>
+                            <td><span class="status diagnostic">Diagnóstico</span></td>
+                            <td><span class="priority high">Alta</span></td>
+                            <td><button class="action-btn">Gestionar</button></td>
+                        </tr>
+                        <tr>
+                            <td>#OS-2046</td>
+                            <td>PC Gamer</td>
+                            <td>David Rojas</td>
+                            <td><span class="status repair">En reparación</span></td>
+                            <td><span class="priority medium">Media</span></td>
+                            <td><button class="action-btn">Gestionar</button></td>
+                        </tr>
+                        <tr>
+                            <td>#OS-2041</td>
+                            <td>Impresora Epson L3250</td>
+                            <td>María Torres</td>
+                            <td><span class="status waiting">Esperando repuesto</span></td>
+                            <td><span class="priority low">Baja</span></td>
+                            <td><button class="action-btn">Gestionar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="work-grid">
+            <article id="pendientes" class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Reparaciones pendientes</h2>
+                        <p>Progreso de tus trabajos activos.</p>
+                    </div>
+                </div>
+                <div class="repair-list">
+                    <div class="repair-item">
+                        <div class="repair-icon"><i class="fa-solid fa-laptop"></i></div>
+                        <div class="repair-info"><strong>Portátil HP 15</strong><span>Cambio de disco y limpieza</span>
+                            <div class="progress"><i style="width:65%"></i></div>
+                        </div><b>65%</b>
+                    </div>
+                    <div class="repair-item">
+                        <div class="repair-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <div class="repair-info"><strong>PC Gamer</strong><span>Revisión de fuente de poder</span>
+                            <div class="progress"><i style="width:40%"></i></div>
+                        </div><b>40%</b>
+                    </div>
+                    <div class="repair-item">
+                        <div class="repair-icon"><i class="fa-solid fa-print"></i></div>
+                        <div class="repair-info"><strong>Impresora Epson</strong><span>Esperando cabezal de
+                                impresión</span>
+                            <div class="progress"><i style="width:25%"></i></div>
+                        </div><b>25%</b>
+                    </div>
+                </div>
+            </article>
+            <article id="inventario" class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Repuestos disponibles</h2>
+                        <p>Materiales para tus reparaciones.</p>
+                    </div><button type="button" class="text-btn">Inventario</button>
+                </div>
+                <div class="parts-list">
+                    <div><span><i class="fa-solid fa-memory"></i></span>
+                        <p><strong>Memoria RAM DDR4</strong><small>24 unidades</small></p><b>Disponible</b>
+                    </div>
+                    <div><span><i class="fa-solid fa-hard-drive"></i></span>
+                        <p><strong>SSD Kingston 480 GB</strong><small>8 unidades</small></p><b>Disponible</b>
+                    </div>
+                    <div><span><i class="fa-solid fa-fan"></i></span>
+                        <p><strong>Fuente 600W</strong><small>3 unidades</small></p><b class="low-stock">Stock bajo</b>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section id="historial" class="panel activity">
+            <div class="section-heading">
+                <div>
+                    <h2>Actividad reciente</h2>
+                    <p>Últimos movimientos realizados.</p>
+                </div>
+            </div>
+            <div class="timeline">
+                <div><i class="fa-solid fa-circle-check"></i>
+                    <p><strong>Orden #OS-2038 finalizada</strong><span>Monitor LG entregado al cliente · Hace 35
+                            min</span></p>
+                </div>
+                <div><i class="fa-solid fa-file-pen"></i>
+                    <p><strong>Diagnóstico actualizado</strong><span>Portátil Lenovo · Hace 1 hora</span></p>
+                </div>
+                <div><i class="fa-solid fa-box"></i>
+                    <p><strong>Repuesto solicitado</strong><span>SSD Kingston 480 GB · Hace 2 horas</span></p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-left">
+                <strong>KRONOS</strong>
+                <p>
+                    Sistema de Gestión de Servicios Técnicos e Inventario.
+                </p>
+            </div>
+
+            <div class="footer-right">
+                <p>© 2026 KRONOS</p>
+                <small>Todos los derechos reservados.</small>
+            </div>
+        </footer>
+
+    </main>
+    <script src="../../Assets/js/Dashboard/Tecnico.js"></script>
+    <script src="../../Assets/js/avatar-rol.js"></script>
+    <script src="../../Assets/js/notificacion.js"></script>
+</body>
+
+</html>

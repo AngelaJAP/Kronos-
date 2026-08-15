@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil | KRONOS</title>
+    <link rel="icon" href="../../../Assets/Imagenes/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../../../Assets/css/Panel/Administrador.css/perfil.css">
+    <link rel="stylesheet" href="../../../Assets/css/componentes/notificacion.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-panel">
+            <img src="../../../Assets/Imagenes/Logo.png" alt="Logo KRONOS">
+            <div class="logo-text">
+                <h2>KRONOS</h2>
+                <span>Administración</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="../../Dashboard/Administrador.html"><i class="fas fa-house"></i><span>Inicio</span></a>
+            <a href="../../../pages/Panel/administrativo/Perfil.html" class="menu-item active"><i class="fas fa-user"></i><span>Mi Perfil</span></a>
+            <a href="../../../pages/Panel/administrativo/usuarios.html"><i class="fas fa-users"></i><span>Usuarios</span></a>
+            <a href="../../../pages/Panel/administrativo/equipo.html"><i class="fas fa-laptop"></i><span>Equipos</span></a>
+            <a href="../../../pages/Panel/administrativo/inventario.html"><i class="fas fa-boxes-stacked"></i><span>Inventario</span></a>
+            <a href="../../../pages/Panel/administrativo/ordenes-servicio.html"><i class="fas fa-file-lines"></i><span>Órdenes de Servicio</span></a>
+            <a href="../../../pages/Panel/administrativo/reportes.html"><i class="fas fa-chart-column"></i><span>Reportes</span></a>
+            <a href="../../../pages/Panel/administrativo/configuracion.html"><i class="fas fa-gear"></i><span>Configuración</span></a>
+        </nav>
+
+        <a href="../../pages/Login.html" class="logout"><i class="fas fa-right-from-bracket"></i><span>Cerrar
+                Sesión</span></a>
+    </aside>
+
+    <main class="content">
+        <header class="topbar">
+            <div class="topbar-title">
+                <p class="topbar-left">
+                    PANEL <span id="topbarRole">ADMINISTRATIVO</span>
+                </p>
+                <h1>
+                    Mi Perfil
+                </h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar usuarios, equipos..." id="globalSearch">
+                </div>
+
+                <div class="notification-container">
+                    <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">
+                            0
+                        </span>
+                    </button>
+
+                    <div class="notification-panel" id="notificationPanel">
+                        <div class="notification-panel-header">
+                            <div>
+                                <h3>
+                                    Notificaciones
+                                </h3>
+                                <span id="notificationSubtitle">
+                                    0 nuevas
+                                </span>
+                            </div>
+                            <button id="markAllRead" class="mark-all-btn">
+                                Marcar todas como leídas
+                            </button>
+                        </div>
+
+
+                        <div class="notification-section">
+                            <div class="notification-section-title">
+                                <span>
+                                    Nuevas
+                                </span>
+                                <span id="newNotificationCount">
+                                    0
+                                </span>
+                            </div>
+
+                            <div id="newNotifications">
+                                <!-- JS INSERTARÁ LAS NOTIFICACIONES -->
+                            </div>
+                        </div>
+
+                        <!-- ----------------------------------------------------------=
+                             VIEJAS
+                        ----------------------------------------------------------== -->
+                        <div class="notification-section old-notifications-section">
+                            <div class="notification-section-title">
+                                <span>
+                                    Viejas
+                                </span>
+                                <span id="oldNotificationCount">
+                                    0
+                                </span>
+                            </div>
+
+                            <div id="oldNotifications">
+                                <!-- JS INSERTARÁ LAS NOTIFICACIONES -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="profile-page">
+            <div class="profile-header">
+                <div class="profile-cover"></div>
+                <div class="profile-header-content">
+                    <div class="profile-avatar">
+                        <img src="../../../Assets/Imagenes/Avatar 1.png" alt="Foto de perfil" id="profileImage">
+                        <button class="change-photo" id="changePhotoBtn" title="Cambiar foto de perfil" type="button">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+
+                    <!-- ----------------------------------------------------------=
+                         INFORMACIÓN PRINCIPAL
+                    ----------------------------------------------------------== -->
+
+                    <div class="profile-main-info">
+
+
+                        <!-- NOMBRE -->
+
+                        <h2 id="profileName">
+                            Cargando...
+                        </h2>
+
+
+                        <!-- USUARIO -->
+
+                        <p id="profileUsername">
+                            @usuario
+                        </p>
+
+
+                        <!-- ROL -->
+
+                        <div class="profile-role">
+
+                            <i class="fas fa-user-shield" id="profileRoleIcon"></i>
+
+                            <span id="profileRole">
+                                Cargando...
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ----------------------------------------------------------=
+                         ESTADO
+                    ----------------------------------------------------------== -->
+
+                    <div class="profile-status">
+
+                        <span class="status-dot"></span>
+
+                        <span id="profileStatus">
+                            Cuenta activa
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ----------------------------------------------------------=========
+                 CONTENIDO DEL PERFIL
+            ----------------------------------------------------------========== -->
+
+            <div class="profile-content">
+
+
+                <!-- ----------------------------------------------------------=====
+                     INFORMACIÓN PERSONAL
+                ----------------------------------------------------------====== -->
+
+                <div class="profile-card">
+
+
+                    <!-- HEADER -->
+
+                    <div class="card-header">
+
+
+                        <div class="card-title">
+
+                            <div class="card-icon">
+
+                                <i class="fas fa-user"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h3>
+                                    Información personal
+                                </h3>
+
+                                <p id="personalInfoDescription">
+                                    Datos personales del usuario
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EDITAR -->
+
+                        <button class="edit-btn" id="editPersonalBtn" type="button">
+
+                            <i class="fas fa-pen"></i>
+
+                            Editar
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- ----------------------------------------------------------=
+                         DATOS
+                    ----------------------------------------------------------== -->
+
+                    <div class="profile-info-grid">
+
+
+                        <!-- NOMBRE -->
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                Nombre completo
+                            </span>
+
+                            <span class="info-value" id="infoName">
+                                Cargando...
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- DOCUMENTO -->
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                Documento
+                            </span>
+
+                            <span class="info-value" id="infoDocument">
+                                Cargando...
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- CORREO -->
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                Correo electrónico
+                            </span>
+
+                            <span class="info-value" id="infoEmail">
+                                Cargando...
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- TELÉFONO -->
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                Teléfono
+                            </span>
+
+                            <span class="info-value" id="infoPhone">
+                                Cargando...
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- USUARIO -->
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                Nombre de usuario
+                            </span>
+
+                            <span class="info-value" id="infoUsername">
+                                Cargando...
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- ROL -->
+
+                        <div class="info-item">
+
+                            <span class="info-label">
+                                Rol
+                            </span>
+
+                            <span class="info-value role-value" id="infoRole">
+
+                                <i class="fas fa-user-shield" id="infoRoleIcon"></i>
+
+                                <span id="infoRoleText">
+                                    Cargando...
+                                </span>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ----------------------------------------------------------=====
+                     INFORMACIÓN DE CUENTA
+                ----------------------------------------------------------====== -->
+
+                <div class="profile-card">
+
+
+                    <div class="card-header">
+
+                        <div class="card-title">
+
+                            <div class="card-icon">
+
+                                <i class="fas fa-shield-halved"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h3>
+                                    Información de la cuenta
+                                </h3>
+
+                                <p>
+                                    Seguridad y estado de la cuenta
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="account-info">
+
+
+                        <!-- ESTADO -->
+
+                        <div class="account-item">
+
+                            <div class="account-item-icon">
+
+                                <i class="fas fa-circle-check"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Estado de la cuenta
+                                </span>
+
+                                <strong class="active-account" id="accountStatus">
+                                    Activa
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- FECHA REGISTRO -->
+
+                        <div class="account-item">
+
+                            <div class="account-item-icon">
+
+                                <i class="fas fa-calendar-days"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Fecha de registro
+                                </span>
+
+                                <strong id="registerDate">
+                                    Cargando...
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ÚLTIMO ACCESO -->
+
+                        <div class="account-item">
+
+                            <div class="account-item-icon">
+
+                                <i class="fas fa-clock-rotate-left"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Último acceso
+                                </span>
+
+                                <strong id="lastAccess">
+                                    Cargando...
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ----------------------------------------------------------=====
+                     SEGURIDAD
+                ----------------------------------------------------------====== -->
+
+                <div class="profile-card">
+
+
+                    <div class="card-header">
+
+                        <div class="card-title">
+
+                            <div class="card-icon">
+
+                                <i class="fas fa-lock"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h3>
+                                    Seguridad
+                                </h3>
+
+                                <p>
+                                    Protege el acceso a tu cuenta
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="security-options">
+
+
+                        <!-- CAMBIAR CONTRASEÑA -->
+
+                        <button class="security-option" id="changePasswordBtn" type="button">
+
+                            <div class="security-option-left">
+
+                                <div class="security-icon">
+
+                                    <i class="fas fa-key"></i>
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Cambiar contraseña
+                                    </strong>
+
+                                    <span>
+                                        Actualiza la contraseña de tu cuenta
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <i class="fas fa-chevron-right"></i>
+
+                        </button>
+
+
+
+                        <!-- SEGURIDAD -->
+
+                        <button class="security-option" id="accountSecurityBtn" type="button">
+
+                            <div class="security-option-left">
+
+                                <div class="security-icon">
+
+                                    <i class="fas fa-user-lock"></i>
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Seguridad de la cuenta
+                                    </strong>
+
+                                    <span>
+                                        Revisa las opciones de seguridad
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <i class="fas fa-chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ----------------------------------------------------------=====
+                     ACCIONES
+                ----------------------------------------------------------====== -->
+
+                <div class="profile-actions">
+
+
+                    <!-- GUARDAR -->
+
+                    <button class="save-profile-btn" id="saveProfileBtn" type="button">
+
+                        <i class="fas fa-floppy-disk"></i>
+
+                        Guardar cambios
+
+                    </button>
+
+
+
+                    <!-- CERRAR SESIÓN -->
+
+                    <a href="../../../pages/Login.html" class="logout-profile-btn" id="profileLogoutBtn">
+
+                        <i class="fas fa-right-from-bracket"></i>
+
+                        Cerrar sesión
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ----------------------------------------------------------=========
+             FOOTER
+        ----------------------------------------------------------========== -->
+
+        <footer class="footer">
+
+            <div class="footer-left">
+
+                <strong>
+                    KRONOS
+                </strong>
+
+                <p>
+                    Sistema de Gestión de Servicios Técnicos e Inventario.
+                </p>
+
+            </div>
+
+
+            <div class="footer-right">
+
+                <p>
+                    © 2026 KRONOS
+                </p>
+
+                <small>
+                    Todos los derechos reservados.
+                </small>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- ----------------------------------------------------------=========
+         JAVASCRIPT
+    ----------------------------------------------------------========== -->
+
+    <script src="../../../Assets/js/Panel/administrador/perfil.js"></script>
+    <script src="../../../Assets/js/componente/notificacion.js"></script>
+
+</body>
+
+</html>

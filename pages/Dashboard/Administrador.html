@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador | KRONOS</title>
+    <link rel="stylesheet" href="../../Assets/css/Dashboard/Administrador.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/notificacion.css">
+    <link rel="stylesheet" href="../../Assets/css//componentes/panel-menu.css">
+    <link rel="icon" href="../../Assets/Imagenes/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-panel">
+            <img src="../../Assets/Imagenes/logo.png" alt="Logo KRONOS">
+            <div class="logo-text">
+                <h2>KRONOS</h2>
+                <span>Administración</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="../../pages/Dashboard/Administrador.html" class="active"><i
+                    class="fas fa-house"></i><span>Inicio</span></a>
+            <a href="../../pages/Panel/administrativo/Perfil.html"><i class="fas fa-user"></i><span>Mi Perfil</span></a>
+            <a href="../../pages/Panel/administrativo/usuarios.html"><i class="fas fa-users"></i><span>Usuarios</span></a>
+            <a href="../../pages/Panel/administrativo/equipo.html"><i class="fas fa-laptop"></i><span>Equipos</span></a>
+            <a href="../../pages/Panel/administrativo/inventario.html"><i class="fas fa-boxes-stacked"></i><span>Inventario</span></a>
+            <a href="../../pages/Panel/administrativo/ordenes-servicio.html"><i class="fas fa-file-lines"></i><span>Órdenes de Servicio</span></a>
+            <a href="../../pages/Panel/administrativo/reportes.html"><i class="fas fa-chart-column"></i><span>Reportes</span></a>
+            <a href="../../pages/Panel/administrativo/configuracion.html"><i class="fas fa-gear"></i><span>Configuración</span></a>
+        </nav>
+
+        <a href="../../pages/Login.html" class="logout"><i
+                class="fas fa-right-from-bracket"></i><span>CerrarSesión</span></a>
+    </aside>
+
+    <main class="content">
+        <header class="topbar">
+            <div>
+                <p class="topbar-left">PANEL ADMINISTRATIVO</p>
+                <h1 class="saludoAdministracion">Gestión integral del sistema KRONOS</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar usuarios, equipos...">
+                </div>
+
+                <div class="notification-container">
+                    <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">
+                            0
+                        </span>
+                    </button>
+
+                    <div class="notification-panel" id="notificationPanel">
+                        <div class="notification-panel-header">
+                            <div>
+                                <h3>Notificaciones</h3>
+                                <span id="notificationSubtitle">0 nuevas</span>
+                            </div>
+                            <button id="markAllRead" class="mark-all-btn">
+                                Marcar todas como leídas
+                            </button>
+                        </div>
+                        <div class="notification-section">
+                            <div class="notification-section-title">
+                                <span>Nuevas</span>
+                                <span id="newNotificationCount">0</span>
+                            </div>
+
+                            <div id="newNotifications"></div>
+                        </div>
+                        <div class="notification-section old-notifications-section">
+                            <div class="notification-section-title">
+                                <span>Viejas</span>
+                                <span id="oldNotificationCount">0</span>
+                            </div>
+                            <div id="oldNotifications">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topbar-user">
+                    <img id="adminFoto" data-role-avatar src="../../Assets/Imagenes/Administrador.png"
+                        alt="Administrador">
+                    <div>
+                        <h4 id="topbarNombre">Administrador</h4>
+                        <small id="welcomeRol">Administrador</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="welcome-panel">
+            <div class="welcome-left">
+                <h2 id="mensajeBienvenida">¡Bienvenido!</h2>
+                <p id="fechaActual">Cargando fecha...</p>
+                <p class="welcome-description">
+                    Bienvenido nuevamente a KRONOS.
+                    Desde este panel puedes administrar usuarios,
+                    equipos, inventario, órdenes de servicio,
+                    reportes y realizar el seguimiento general
+                    de toda la plataforma.
+                </p>
+            </div>
+
+            <div class="welcome-right">
+                <div class="welcome-card">
+                    <i class="fas fa-user-shield"></i>
+                    <div>
+                        <span>Rol</span>
+                        <h3 id="adminRol">Administrador</h3>
+                    </div>
+                </div>
+                <div class="welcome-card">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span>Correo</span>
+                        <h3 id="welcomeCorreo">correo@kronos.com</h3>
+                    </div>
+                </div>
+                <div class="welcome-card">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <span>Hora</span>
+                        <h3 id="horaActual">00:00</h3>
+                    </div>
+                </div>
+
+                <div class="welcome-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <div>
+                        <span>Último acceso</span>
+                        <h3 id="ultimoIngreso">Hoy</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="motivation">
+            <div class="motivation-card">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                    <h3>Frase del día </h3>
+                    <p id="fraseDia">La disciplina convierte los objetivos en resultados.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <h2 id="totalUsuarios">35</h2>
+                    <p>Usuarios Registrados</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div>
+                    <h2 id="totalEquipos">168</h2>
+                    <p>Equipos Registrados</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-screwdriver-wrench"></i>
+                </div>
+                <div>
+                    <h2>42</h2>
+                    <p>Equipos en Reparación</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-boxes-stacked"></i>
+                </div>
+                <div>
+                    <h2>587</h2>
+                    <p>Repuestos Disponibles</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="registered-users">
+            <div class="section-title">
+                <div>
+                    <h2>Usuarios registrados</h2>
+                    <p>Información recibida desde el formulario de registro.</p>
+                </div>
+                <span id="usuariosContador" class="users-count">0 usuarios</span>
+            </div>
+
+            <div class="users-table-wrapper">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre completo</th>
+                            <th>Usuario</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Documento</th>
+                            <th>Rol</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usuariosRegistrados">
+                        <tr>
+                            <td colspan="6" class="empty-users">
+                                No hay usuarios registrados todavía.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="quick-access">
+            <div class="section-title">
+
+                <h2>Accesos Rápidos</h2>
+                <p>Funciones utilizadas con mayor frecuencia.</p>
+            </div>
+            <div class="quick-grid">
+                <a href="../../pages/Panel/administrativo/usuarios.html" class="quick-card"><i class="fas fa-user-plus"></i>
+                    <span>Registrar Usuario</span></a>
+                <a href="../../pages/Panel/administrativo/equipo.html" class="quick-card"><i class="fas fa-laptop-medical"></i>
+                    <span>Registrar Equipo</span></a>
+                <a href="../../pages/Panel/administrativo/inventario.html" class="quick-card"><i class="fas fa-box-open"></i>
+                    <span>Inventario</span></a>
+                <a href="../../pages/Panel/administrativo/ordenes-servicio.html" class="quick-card"><i class="fas fa-file-lines"></i>
+                    <span>Órdenes</span></a>
+                <a href="../../pages/Panel/administrativo/reportes.html" class="quick-card"><i class="fas fa-chart-column"></i>
+                    <span>Reportes</span></a>
+                <a href="../../pages/Panel/administrativo/usuarios.html" class="quick-card"><i class="fas fa-users-cog"></i>
+                    <span>Usuarios</span></a>
+                <a href= "../../pages/Panel/administrativo/configuracion.html" class="quick-card"><i class="fas fa-gears"></i>
+                    <span>Configuración</span></a>
+            </div>
+        </section>
+
+        <section class="dashboard-chart">
+            <div class="chart-card">
+                <div class="section-title">
+                    <h2>Servicios del Mes</h2>
+                    <p>Resumen mensual de la actividad del sistema.</p>
+                </div>
+                <canvas id="graficoServicios"></canvas>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <div class="section-title">
+                <h2>Indicadores del Sistema</h2>
+                <p>Estado general de los procesos.</p>
+            </div>
+            <div class="progress-item">
+                <span>Usuarios registrados</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:85%;"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <span>Equipos entregados</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:72%;"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <span>Inventario actualizado</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:94%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <span> Órdenes completadas</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:67%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img id="perfilFoto" data-role-avatar src="../../Assets/Imagenes/Avatar 2.png" alt="Administrador">
+                    <h2 id="adminNombre">Nombre del Administrador</h2>
+                    <span id="adminRol">Administrador</span>
+                </div>
+                <div class="profile-data">
+                    <div class="data-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <strong>Usuario</strong>
+                            <p id="adminUsuario"></p>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Correo</strong>
+                            <p id="adminCorreo"></p>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <i class="fas fa-id-card"></i>
+                        <div>
+                            <strong>Documento</strong>
+                            <p id="adminDocumento"></p>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Teléfono</strong>
+                            <p id="adminTelefono"></p>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <strong>Dirección</strong>
+                            <p id="adminDireccion"></p>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <i class="fas fa-circle-check"></i>
+                        <div>
+                            <strong>Estado</strong>
+                            <p class="status active">En línea</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="system-summary">
+                <h2><i class="fas fa-chart-pie"></i>Resumen del Sistema</h2>
+                <div class="summary-list">
+                    <div class="summary-item">
+                        <span>Usuarios Activos</span>
+                        <strong>24</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Equipos Registrados</span>
+                        <strong>168</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Equipos Entregados</span>
+                        <strong> 126 </strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Equipos en Reparación</span>
+                        <strong>42</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Alertas</span>
+                        <strong class="danger"></strong>5
+                    </div>
+                    <div class="summary-item">
+                        <span>Inventario Disponible</span>
+                        <strong>587</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-system">
+            <div class="info-card">
+                <i class="fas fa-server"></i>
+                <h3>Estado del Servidor</h3>
+                <p class="status active">Funcionando correctamente</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-database"></i>
+                <h3>Base de Datos</h3>
+                <p>Última sincronización hace 2 minutos</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-shield-halved"></i>
+                <h3>Seguridad</h3>
+                <p>Sistema protegido y actualizado</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-cloud"></i>
+                <h3>Respaldo</h3>
+                <p>Copia de seguridad realizada hoy</p>
+            </div>
+        </section>
+
+        <section class="dashboard-bottom">
+            <div class="activity-card">
+                <div class="section-title">
+                    <h2><i class="fas fa-clock-rotate-left"></i>Actividad Reciente</h2>
+                </div>
+                <ul class="activity-list">
+                    <li>
+                        <div class="activity-icon blue">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div>
+                            <h4>Nuevo usuario registrado</h4>
+                            <small>Hace 5 minutos</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="activity-icon green">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div>
+                            <h4>Equipo registrado</h4>
+                            <small>Hace 20 minutos</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="activity-icon orange">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div>
+                            <h4>Inventario actualizado</h4>
+                            <small>Hace 1 hora</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="activity-icon red">
+                            <i class="fas fa-file-circle-check"></i>
+                        </div>
+                        <div>
+                            <h4>Orden de servicio finalizada</h4>
+                            <small>Hace 2 horas</small>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="notifications-card">
+                <div class="section-title">
+                    <h2><i class="fas fa-bell"></i>Notificaciones</h2>
+                </div>
+                <div class="notification success">
+                    <i class="fas fa-circle-check"></i>
+                    <div>
+                        <strong>Nuevo registro</strong>
+                        <p>Un nuevo usuario se registró correctamente.</p>
+                    </div>
+                </div>
+                <div class="notification warning">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <div>
+                        <strong>Inventario</strong>
+                        <p>Existen repuestos con bajo stock.</p>
+                    </div>
+                </div>
+                <div class="notification info">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Nueva información</strong>
+                        <p>Hay información pendiente de revisar.</p>
+                    </div>
+                </div>
+                <div class="notification danger">
+                    <i class="fas fa-user-clock"></i>
+                    <div>
+                        <strong> Seguimiento</strong>
+                        <p>3 equipos llevan más de 7 días en reparación.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tasks-panel">
+            <div class="section-title">
+                <h2><i class="fas fa-list-check"></i>Tareas Pendientes</h2>
+            </div>
+
+            <div class="task-list">
+                <label class="task">
+                    <input type="checkbox">Actualizar inventario.
+                </label>
+                <label class="task">
+                    <input type="checkbox">Aprobar nuevos usuarios.
+                </label>
+                <label class="task">
+                    <input type="checkbox">Generar reporte semanal.
+                </label>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-left">
+
+                <strong> KRONOS</strong>
+                <p>Sistema de Gestión de Servicios Técnicos e Inventario. </p>
+            </div>
+            <div class="footer-right">
+                <p>© 2026 KRONOS</p>
+                <small>Todos los derechos reservados.</small>
+            </div>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../../Assets/js/Dashboard/administrador.js"></script>
+    <script src="../../Assets/js/componente/notificacion.js"></script>
+    <script src="../../Assets/js/componente/avatar-rol.js"></script>
+    <script></script>
+</body>
+
+</html>

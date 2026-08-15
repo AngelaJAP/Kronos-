@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta | KRONOS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="../../Assets/css/Dashboard/Cliente.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/panel-menu.css">
+    <link rel="stylesheet" href="../../Assets/css/componentes/notificacion.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="../../Assets/Imagenes/Logo.png" alt="KRONOS">
+            <div>
+                <strong>KRONOS</strong>
+                <span>Cliente</span>
+            </div>
+        </div>
+
+        <nav>
+            <a class="active" href="Cliente.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a>
+            <a href="../../pages/Dashboard/Perfil.html"><i class="fa-solid fa-user"></i><span>Mi perfil</span></a>
+            <a href="#equipos"><i class="fa-solid fa-laptop"></i><span>Mis equipos</span></a>
+            <a href="#servicios"><i class="fa-solid fa-screwdriver-wrench"></i><span>Mis servicios</span></a>
+            <a href="#solicitud"><i class="fa-solid fa-circle-plus"></i><span>Nueva solicitud</span></a>
+
+        </nav>
+        <a id="cerrarSesionCliente" class="logout" href="../../pages/Login.html"><i
+                class="fa-solid fa-right-from-bracket"></i><span>Cerrar sesión</span></a>
+    </aside>
+
+    <main class="content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PANEL DE CLIENTE</p>
+                <h1 id="saludoCliente"> Hola</h1>
+                <p id="fechaCliente" class="date"></p>
+            </div>
+            <div class="notification-container">
+                <button class="notification-btn" id="notificationBtn" aria-label="Notificaciones">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" id="notificationCount">
+                        0
+                    </span>
+                </button>
+
+                <div class="notification-panel" id="notificationPanel">
+                    <div class="notification-panel-header">
+                        <div>
+                            <h3>Notificaciones</h3>
+                            <span id="notificationSubtitle">0 nuevas</span>
+                        </div>
+                        <button id="markAllRead" class="mark-all-btn">
+                            Marcar todas como leídas
+                        </button>
+                    </div>
+                    <div class="notification-section">
+                        <div class="notification-section-title">
+                            <span>Nuevas</span>
+                            <span id="newNotificationCount">0</span>
+                        </div>
+
+                        <div id="newNotifications"></div>
+                    </div>
+                    <div class="notification-section old-notifications-section">
+                        <div class="notification-section-title">
+                            <span>Viejas</span>
+                            <span id="oldNotificationCount">0</span>
+                        </div>
+                        <div id="oldNotifications">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="top-user" id="perfil">
+                <img data-role-avatar src="../../Assets/Imagenes/Avatar 1.png" alt="Perfil">
+                <div>
+                    <strong id="clienteNombre">Cliente</strong>
+                    <span id="clienteCorreo">cliente@kronos.com</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div>
+                <span><i class="fa-solid fa-shield-heart"></i> Seguimiento en línea</span>
+                <h2>Tu servicio técnico, siempre bajo control.</h2>
+                <p>Consulta el estado de tus equipos, revisa diagnósticos y
+                    solicita soporte desde un solo lugar.</p>
+                <a href="#solicitud" class="primary-btn">Solicitar servicio
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div><img src="../../Assets/Imagenes/Cliente.png" alt="Cliente KRONOS">
+        </section>
+        <section class="stats">
+            <article><i class="fa-solid fa-laptop"></i>
+                <div><strong>2</strong>
+                    <p>Equipos registrados</p>
+                </div>
+            </article>
+            <article><i class="fa-solid fa-screwdriver-wrench"></i>
+                <div><strong>1</strong>
+                    <p>Servicio en proceso</p>
+                </div>
+            </article>
+            <article><i class="fa-solid fa-circle-check"></i>
+                <div><strong>4</strong>
+                    <p>Servicios finalizados</p>
+                </div>
+            </article>
+        </section>
+        <section id="equipos" class="panel">
+            <div class="heading">
+                <div>
+                    <h2>Mis equipos</h2>
+                    <p>Equipos que tienes registrados en KRONOS.</p>
+                </div><button class="text-btn">Ver todos</button>
+            </div>
+            <div class="equipment-grid">
+                <article class="equipment">
+                    <div class="equipment-icon"><i class="fa-solid fa-laptop"></i></div>
+                    <div>
+                        <h3>Portátil Lenovo Ideapad</h3>
+                        <p>Serial: LNV-82KU-0945</p><span class="chip process">En reparación</span>
+                    </div><button aria-label="Ver portátil"><i class="fa-solid fa-chevron-right"></i></button>
+                </article>
+                <article class="equipment">
+                    <div class="equipment-icon"><i class="fa-solid fa-desktop"></i></div>
+                    <div>
+                        <h3>PC de escritorio</h3>
+                        <p>Serial: KR-DSK-1021</p><span class="chip ready">Listo para entrega</span>
+                    </div><button aria-label="Ver computador"><i class="fa-solid fa-chevron-right"></i></button>
+                </article>
+            </div>
+        </section>
+        <section id="servicios" class="work-grid">
+            <article class="panel">
+                <div class="heading">
+                    <div>
+                        <h2>Estado de reparación</h2>
+                        <p>Orden #OS-2048 · Portátil Lenovo</p>
+                    </div><span class="chip process">En proceso</span>
+                </div>
+                <div class="service-status">
+                    <div class="status-line"><i class="done fa-solid fa-circle-check"></i>
+                        <p><strong>Equipo recibido</strong><span>03 de agosto, 2026</span></p>
+                    </div>
+                    <div class="status-line"><i class="done fa-solid fa-circle-check"></i>
+                        <p><strong>Diagnóstico realizado</strong><span>Se detectó fallo en el disco de
+                                almacenamiento.</span></p>
+                    </div>
+                    <div class="status-line"><i class="current fa-solid fa-screwdriver-wrench"></i>
+                        <p><strong>Reparación en curso</strong><span>Reemplazo del disco y pruebas de
+                                funcionamiento.</span></p>
+                    </div>
+                    <div class="status-line"><i class="pending fa-solid fa-box"></i>
+                        <p><strong>Listo para entrega</strong><span>Te avisaremos cuando esté disponible.</span></p>
+                    </div>
+                </div>
+            </article>
+            <article class="panel diagnostic">
+                <div class="heading">
+                    <div>
+                        <h2>Último diagnóstico</h2>
+                        <p>Actualizado hoy por el técnico.</p>
+                    </div>
+                </div><i class="fa-solid fa-magnifying-glass"></i>
+                <h3>Disco con errores de lectura</h3>
+                <p>Se recomienda reemplazar la unidad por un SSD de 480 GB para mejorar la velocidad y asegurar tus
+                    archivos.</p>
+                <div><span>Valor estimado</span><strong>$180.000</strong></div><button class="outline-btn">Ver detalle
+                    de orden</button>
+            </article>
+        </section>
+        <section id="solicitud" class="request">
+            <div>
+                <h2>¿Necesitas ayuda con otro equipo?</h2>
+                <p>Crea una solicitud y uno de nuestros técnicos se pondrá en contacto contigo.</p>
+            </div><a href="#" class="primary-btn">Nueva solicitud <i class="fa-solid fa-plus"></i></a>
+        </section>
+        <section class="panel activity">
+            <div class="heading">
+                <div>
+                    <h2>Actividad reciente</h2>
+                    <p>Movimientos de tus servicios.</p>
+                </div>
+            </div>
+            <div class="timeline">
+                <div><i class="fa-solid fa-file-pen"></i>
+                    <p><strong>Diagnóstico actualizado</strong><span>Portátil Lenovo Ideapad · Hoy, 10:30 a. m.</span>
+                    </p>
+                </div>
+                <div><i class="fa-solid fa-bell"></i>
+                    <p><strong>Orden de servicio creada</strong><span>PC de escritorio · 01 de agosto, 2026</span></p>
+                </div>
+            </div>
+        </section>
+        <footer>© 2026 KRONOS · Portal del cliente</footer>
+    </main>
+    <script src="../../Assets/js/Dashboard/Cliente.js"></script>
+    <script src="../../Assets/js/componente/avatar-rol.js"></script>
+    <script src="../../Assets/js/componente/notificacion.js"></script>
+</body>
+
+</html>

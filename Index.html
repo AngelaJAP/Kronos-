@@ -4,75 +4,411 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="Estilo.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
-    <title>Kronos</title>
+    <title>KRONOS | Sistema de Gestión</title>
+    <link rel="stylesheet" href="Assets/css/Estilo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
-<body>
-    <!-- ========== HEADER ========== -->
+<body class="home-page">
     <header class="header">
         <div class="logo-container">
-            <img src="Imagenes/logo.png" alt="Logo Kronos" class="logo">
+            <img src="Assets/Imagenes/logo.png" alt="Logo KRONOS" class="logo">
         </div>
         <nav class="nav">
-            <a href="index.html" class="nav-btn">Inicio</a>
-            <a href="servicios.html" class="nav-btn">Servicios</a>
-            <a href="nosotros.html" class="nav-btn">Nosotros</a>
-            <a href="contacto.html" class="nav-btn">Contacto</a>
-            <a href="registrar.html" class="btn-outline">Registrarse</a>
-            <a href="login.html" class="btn-black">Iniciar Sesión</a>
+            <a href="Index.html" class="nav-btn active">Inicio</a>
+            <a href="pages/Servicio.html" class="nav-btn">Servicios</a>
+            <a href="pages/Nosotros.html" class="nav-btn">Nosotros</a>
+            <a href="pages/Contacto.html" class="nav-btn">Contacto</a>
+            <a href="pages/Registrar.html" class="btn-outline">Registrarse</a>
+            <a href="pages/Login.html" class="btn-black">Iniciar Sesión</a>
         </nav>
     </header>
 
-    <!-- ========== HERO ========== -->
     <main class="background-futuristic">
         <section class="hero-section">
             <div class="hero">
-                <h1>Bienvenido a <span>Kronos</span></h1>
+                <h1>
+                    Bienvenido a <span>KRONOS</span>
+                </h1>
                 <p>
-                    La plataforma que impulsa tu productividad y optimiza tus procesos.
-                    Un espacio diseñado para evolucionar contigo.
+                    Sistema web para la gestión de servicios técnicos,
+                    inventario, diagnósticos y seguimiento de equipos,
+                    diseñado para optimizar los procesos de las empresas
+                    de soporte técnico.
                 </p>
-                <a href="registrar.html" class="btn-primary">Comenzar</a>
+                <a href="pages/Registrar.html" class="btn-primary">Comenzar</a>
             </div>
         </section>
 
-        <!-- ========== TARJETAS ========== -->
-        <section class="card-section">
+        <section class="services">
+
+            <div class="section-title">
+
+                <h2>¿Qué puedes hacer con KRONOS?</h2>
+
+                <p>
+                    Una plataforma diseñada para centralizar y organizar
+                    los procesos de los servicios técnicos.
+                </p>
+
+            </div>
+
             <div class="card-container">
-                <div class="card">
-                    <h3>Gestión</h3>
-                    <p>Organiza tus tareas de forma eficiente y visual.</p>
-                </div>
+                <article class="card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-computer"></i>
+                    </div>
+                    <h3>Gestión de Equipos</h3>
+                    <p>
+                        Registra y administra los equipos ingresados
+                        para mantenimiento técnico.
+                    </p>
+                </article>
 
-                <div class="card">
-                    <h3>Control</h3>
-                    <p>Monitorea el progreso de tus proyectos en tiempo real.</p>
-                </div>
+                <article class="card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3>Diagnósticos</h3>
+                    <p>
+                        Permite registrar fallas, reparaciones
+                        y el estado de cada equipo.
+                    </p>
+                </article>
 
-                <div class="card">
-                    <h3>Usuarios</h3>
-                    <p>Administra perfiles y permisos fácilmente.</p>
-                </div>
+                <article class="card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <h3>Inventario</h3>
+                    <p>
+                        Controla el stock de repuestos y materiales
+                        utilizados en los procesos técnicos.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3>Seguimiento</h3>
+                    <p>
+                        Consulta el estado de reparación de los equipos
+                        en tiempo real.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <h3>Reportes</h3>
+                    <p>
+                        Genera reportes administrativos,
+                        técnicos y de inventario.
+                    </p>
+                </article>
             </div>
         </section>
 
-        <!-- ========== INFORMACIÓN EXTRA ========== -->
         <section class="info-extra">
-            <h2>¿Por qué elegir Kronos?</h2>
-            <p>
-                Kronos te ofrece herramientas intuitivas, seguridad en la gestión de datos y la posibilidad de optimizar
-                cada
-                aspecto de tus proyectos, todo en una sola plataforma.
-            </p>
+            <div class="info-content">
+
+                <span class="section-tag">
+                    KRONOS
+                </span>
+
+                <h2>
+                    ¿Por qué elegir KRONOS?
+                </h2>
+
+                <p>
+                    KRONOS centraliza la gestión de clientes, equipos,
+                    diagnósticos, inventario y reportes en una sola
+                    plataforma.
+                </p>
+
+                <p>
+                    Esto permite optimizar los procesos, mejorar el
+                    seguimiento de los servicios técnicos y ofrecer
+                    una atención más eficiente.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ROLES ================= -->
+
+        <section class="roles">
+
+            <div class="section-title">
+
+                <h2>
+                    ¿Quiénes utilizan KRONOS?
+                </h2>
+
+                <p>
+                    Cada usuario cuenta con funciones específicas
+                    según su rol dentro del sistema.
+                </p>
+
+            </div>
+
+
+            <div class="roles-container">
+
+
+                <!-- ADMINISTRADOR -->
+
+                <article class="role-card">
+
+                    <div class="role-icon">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <h3>
+                        Administrador
+                    </h3>
+
+                    <p>
+                        Gestiona usuarios, inventario, reportes
+                        y la configuración general del sistema.
+                    </p>
+
+                </article>
+
+
+                <!-- TÉCNICO -->
+
+                <article class="role-card">
+
+                    <div class="role-icon">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+
+                    <h3>
+                        Técnico
+                    </h3>
+
+                    <p>
+                        Registra diagnósticos, realiza reparaciones
+                        y administra los repuestos utilizados.
+                    </p>
+
+                </article>
+
+
+                <!-- ATENCIÓN AL CLIENTE -->
+
+                <article class="role-card">
+
+                    <div class="role-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+
+                    <h3>
+                        Atención al Cliente
+                    </h3>
+
+                    <p>
+                        Registra órdenes de servicio, consulta estados
+                        y mantiene informados a los clientes.
+                    </p>
+
+                </article>
+
+
+                <!-- INVENTARIO -->
+
+                <article class="role-card">
+
+                    <div class="role-icon">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+
+                    <h3>
+                        Inventario
+                    </h3>
+
+                    <p>
+                        Controla productos, entradas, salidas,
+                        existencias y proveedores.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BENEFICIOS ================= -->
+
+        <section class="benefits">
+
+            <div class="section-title">
+
+                <h2>
+                    Beneficios de utilizar KRONOS
+                </h2>
+
+                <p>
+                    Herramientas pensadas para mejorar la gestión
+                    y productividad del servicio técnico.
+                </p>
+
+            </div>
+
+
+            <div class="benefits-grid">
+
+
+                <article class="benefit-card">
+
+                    <div class="icon">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+
+                    <h3>
+                        Optimización
+                    </h3>
+
+                    <p>
+                        Automatiza y mejora los procesos
+                        del servicio técnico.
+                    </p>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <div class="icon">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+
+                    <h3>
+                        Inventario
+                    </h3>
+
+                    <p>
+                        Control eficiente de repuestos
+                        y materiales.
+                    </p>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <div class="icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h3>
+                        Reportes
+                    </h3>
+
+                    <p>
+                        Generación de informes administrativos
+                        y técnicos.
+                    </p>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <div class="icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <h3>
+                        Seguridad
+                    </h3>
+
+                    <p>
+                        Acceso seguro mediante roles
+                        y permisos de usuario.
+                    </p>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <div class="icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <h3>
+                        Usuarios
+                    </h3>
+
+                    <p>
+                        Mejor comunicación entre administradores,
+                        técnicos y clientes.
+                    </p>
+
+                </article>
+
+
+                <article class="benefit-card">
+
+                    <div class="icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3>
+                        Seguimiento
+                    </h3>
+                    <p>
+                        Consulta el estado de los equipos
+                        durante todo el proceso.
+                    </p>
+                </article>
+            </div>
         </section>
     </main>
-    
-    <!-- ========== FOOTER ========== -->
+
+
+    <!-- ================= FOOTER ================= -->
+
     <footer class="footer">
-        <p>© 2025 Kronos — Todos los derechos reservados </p>
+
+        <div class="footer-content">
+
+            <div class="footer-logo">
+
+                <img src="Assets/Imagenes/logo.png" alt="KRONOS">
+
+                <p>
+                    Sistema de Gestión de Servicios Técnicos
+                    e Inventario.
+                </p>
+
+            </div>
+
+
+            <div class="footer-info">
+
+                <p>
+                    © 2026 KRONOS
+                </p>
+
+                <small>
+                    Todos los derechos reservados.
+                </small>
+
+            </div>
+
+        </div>
+
     </footer>
+
 </body>
 
 </html>
